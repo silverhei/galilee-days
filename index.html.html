@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加利利歲月 — 像素卡通生活模擬</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap');
+    body {
+      font-family: 'DotGothic16', 'Silkscreen', monospace;
+      background-color: #7dd3fc;
+      background-image:
+        linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #fef08a 55%, #fde047 100%);
+      background-attachment: fixed;
+      color: #1e1b4b;
+      image-rendering: pixelated;
+    }
+    .font-pixel-en {
+      font-family: 'Silkscreen', 'DotGothic16', monospace;
+    }
+    .pixel-box {
+      background-color: #ffffff;
+      border: 4px solid #1e1b4b;
+      box-shadow: 5px 5px 0px #1e1b4b;
+      border-radius: 0px;
+    }
+    .pixel-btn {
+      border: 3px solid #1e1b4b;
+      box-shadow: 4px 4px 0px #1e1b4b;
+      border-radius: 0px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .pixel-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #1e1b4b;
+    }
+    .pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #1e1b4b;
+    }
+    .pixel-badge {
+      border: 2px solid #1e1b4b;
+      box-shadow: 2px 2px 0px #1e1b4b;
+    }
+    .pixel-bar-track {
+      height: 10px;
+      background: #e2e8f0;
+      border: 2px solid #1e1b4b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="app" class="max-w-4xl w-full mx-auto px-4 py-5 flex-1 flex flex-col gap-5">
+    <!-- Header -->
+    <header class="pixel-box bg-[#2563eb] text-white p-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Pixel Sun/Cross Icon -->
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="2" y="2" width="12" height="12" fill="#facc15"/>
+          <rect x="1" y="4" width="14" height="8" fill="#facc15"/>
+          <rect x="4" y="1" width="8" height="14" fill="#facc15"/>
+          <rect x="4" y="4" width="8" height="8" fill="#fb923c"/>
+          <rect x="6" y="6" width="4" height="4" fill="#fef08a"/>
+        </svg>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#fde047] tracking-wider drop-shadow-[2px_2px_0_#1e1b4b]">
+            加利利歲月 · GALILEE DAYS
+          </h1>
+          <p class="text-xs sm:text-sm text-[#e0f2fe] mt-0.5">主後 30 年 · 第一世紀羅馬猶太地像素生活模擬</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="data-source-badge" class="pixel-badge text-xs px-2.5 py-1 bg-[#fde047] text-[#1e1b4b] font-bold">內建資料</span>
+        <button id="btn-reset" class="hidden pixel-btn text-xs px-3 py-1.5 bg-[#f43f5e] text-white font-bold">
+          重新開始
+        </button>
+      </div>
+    </header>
+
+    <!-- Start Screen: Profession Selection -->
+    <section id="screen-start" class="flex flex-col gap-5">
+      <div class="pixel-box bg-[#fef9c3] p-5">
+        <h2 class="text-xl font-bold text-[#1e1b4b] mb-2">★ 選擇你的第一世紀出身</h2>
+        <p class="text-sm text-[#334155] leading-relaxed">
+          你不是歷史上的大人物，只是活在羅馬帝國徵稅、聖殿律法與民間彌賽亞傳聞之間的普通以色列人。請在每週六天勞作、安息日守律與禮儀潔淨之間求生！
+        </p>
+      </div>
+
+      <div id="profession-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Main Game Screen -->
+    <main id="screen-game" class="hidden flex-col gap-5">
+      <!-- Time & Festival Banner -->
+      <div class="pixel-box bg-[#a7f3d0] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="day-badge" class="pixel-badge px-3 py-1.5 bg-[#ec4899] text-white text-sm font-bold">
+            第 1 週 · 週日
+          </div>
+          <div>
+            <div id="role-title" class="text-base font-bold text-[#1e1b4b]">加利利漁夫</div>
+            <div id="festival-countdown" class="text-xs text-[#065f46] font-bold">距離「逾越節」還有 14 天（需備旅費與聖殿稅 4.50 D）</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="pixel-badge px-2.5 py-1 bg-[#fde047] text-[#1e1b4b] font-bold" id="week-gross-badge">本週已賺 0.00 D</span>
+        </div>
+      </div>
+
+      <!-- Core Stats Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="pixel-box bg-[#fef08a] p-3.5">
+          <div class="text-xs text-[#854d0e] font-bold">● 現金（第納爾）</div>
+          <div id="stat-cash" class="font-pixel-en text-xl font-bold text-[#1e1b4b] mt-1 tabular-nums">1.50 D</div>
+          <div class="text-[11px] text-[#713f12] mt-1">1 D ≈ 一日工資</div>
+        </div>
+
+        <div class="pixel-box bg-[#bbf7d0] p-3.5">
+          <div class="text-xs text-[#166534] font-bold">♥ 體力與健康</div>
+          <div id="stat-stamina" class="font-pixel-en text-xl font-bold text-[#1e1b4b] mt-1 tabular-nums">100 / 100</div>
+          <div class="pixel-bar-track mt-1.5"><div id="bar-stamina" class="h-full bg-[#22c55e]" style="width: 100%;"></div></div>
+          <div id="stat-stamina-eff" class="text-[11px] text-[#14532d] font-bold mt-1">效率 100%</div>
+        </div>
+
+        <div class="pixel-box bg-[#bae6fd] p-3.5">
+          <div class="text-xs text-[#075985] font-bold">◆ 禮儀潔淨度</div>
+          <div id="stat-purity" class="font-pixel-en text-xl font-bold text-[#1e1b4b] mt-1 tabular-nums">100 / 100</div>
+          <div class="pixel-bar-track mt-1.5"><div id="bar-purity" class="h-full bg-[#0284c7]" style="width: 100%;"></div></div>
+          <div id="stat-purity-badge" class="text-[11px] text-[#0c4a6e] font-bold mt-1">潔淨 (Tahor)</div>
+        </div>
+
+        <div class="pixel-box bg-[#fbcfe8] p-3.5">
+          <div class="text-xs text-[#9d174d] font-bold">★ 社群榮譽 / 靈性</div>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="stat-honor" class="font-pixel-en text-xl font-bold text-[#1e1b4b] tabular-nums">+10</span>
+            <span class="text-xs text-[#831843]">/</span>
+            <span id="stat-faith" class="text-sm font-bold text-[#be185d] tabular-nums">靈性 0</span>
+          </div>
+          <div id="stat-honor-desc" class="text-[11px] text-[#831843] mt-1">鄰里評價良好</div>
+        </div>
+      </div>
+
+      <!-- Main Interaction Stage -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 flex flex-col gap-4">
+          <!-- Daily Action Card -->
+          <div id="panel-action" class="pixel-box bg-white p-5 flex flex-col gap-4">
+            <div>
+              <h2 id="action-heading" class="text-lg font-bold text-[#1e1b4b]">▶ 今日行程安排</h2>
+              <p id="action-sub" class="text-sm text-[#475569] mt-1">選擇你今天的生計與生活決定。</p>
+            </div>
+
+            <!-- Half Ration Toggle -->
+            <label id="ration-toggle-wrap" class="flex items-center justify-between gap-3 p-3 bg-[#fef3c7] border-2 border-[#1e1b4b] cursor-pointer">
+              <div>
+                <div class="text-sm font-bold text-[#1e1b4b]">減半進食以節省開銷</div>
+                <div class="text-xs text-[#78350f]">今日口糧從 0.45 D 降至 0.25 D，但額外消耗 15 點體力</div>
+              </div>
+              <input id="chk-half-ration" type="checkbox" class="w-5 h-5 accent-[#f97316]">
+            </label>
+
+            <div id="action-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- Gospel Event Card -->
+          <div id="panel-event" class="hidden pixel-box bg-[#fef9c3] p-5 flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="pixel-badge text-xs font-bold px-2.5 py-1 bg-[#f97316] text-white">★ 福音書時代遭遇</span>
+              <span id="event-ref" class="pixel-badge text-xs font-bold px-2.5 py-1 bg-white text-[#1e1b4b]">路加福音 5:1-11</span>
+            </div>
+            <div>
+              <h3 id="event-title" class="text-xl font-bold text-[#1e1b4b]">事件標題</h3>
+              <p id="event-desc" class="text-sm text-[#334155] leading-relaxed mt-2">事件描述</p>
+            </div>
+            <div id="event-choices" class="flex flex-col gap-3 mt-1"></div>
+          </div>
+
+          <!-- Weekly Settlement Card -->
+          <div id="panel-tax" class="hidden pixel-box bg-[#fee2e2] p-5 flex-col gap-4">
+            <div>
+              <span class="pixel-badge text-xs font-bold px-2.5 py-1 bg-[#ef4444] text-white">! 每週安息日後結算</span>
+              <h3 class="text-xl font-bold text-[#1e1b4b] mt-2">羅馬與聖殿雙重稅負結算</h3>
+              <p class="text-sm text-[#475569] mt-1">本週 7 天結束，羅馬稅吏與會堂長老前來核算本週稅款。</p>
+            </div>
+            <div id="tax-breakdown" class="bg-white border-2 border-[#1e1b4b] p-4 text-sm space-y-2"></div>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <button id="btn-pay-full-tithe" class="pixel-btn flex-1 py-2.5 px-4 bg-[#22c55e] text-[#1e1b4b] text-sm font-bold">
+                足額繳納羅馬稅與什一奉獻 (榮譽 +3)
+              </button>
+              <button id="btn-skip-tithe" class="pixel-btn flex-1 py-2.5 px-4 bg-[#fde047] text-[#1e1b4b] text-sm font-bold">
+                僅繳羅馬稅，免除什一奉獻 (榮譽 -6)
+              </button>
+            </div>
+          </div>
+
+          <!-- Game Over Card -->
+          <div id="panel-gameover" class="hidden pixel-box bg-[#fecaca] p-6 text-center flex-col items-center gap-3">
+            <h3 id="gameover-title" class="text-2xl font-bold text-[#991b1b]">無力維持生計</h3>
+            <p id="gameover-desc" class="text-sm text-[#1e1b4b] max-w-md leading-relaxed"></p>
+            <button id="btn-restart-final" class="pixel-btn mt-2 px-5 py-2.5 bg-[#3b82f6] text-white text-sm font-bold">
+              重新開始新的人生
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Chronicle Log -->
+        <aside class="pixel-box bg-[#f8fafc] p-4 flex flex-col gap-3 max-h-[470px]">
+          <div class="flex items-center justify-between border-b-2 border-[#1e1b4b] pb-2">
+            <h3 class="text-sm font-bold text-[#1e1b4b]">■ 生活紀事錄</h3>
+            <span class="text-xs font-bold text-[#2563eb]">LOG</span>
+          </div>
+          <div id="log-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs leading-relaxed"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const PIXEL_AVATARS = {
+      fisher: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#38bdf8"/><rect x="4" y="6" width="8" height="4" fill="#fde047"/><rect x="3" y="7" width="2" height="2" fill="#f97316"/><rect x="11" y="6" width="2" height="4" fill="#f97316"/><rect x="5" y="7" width="1" height="1" fill="#1e1b4b"/></svg>`,
+      carpenter: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fed7aa"/><rect x="3" y="4" width="10" height="3" fill="#94a3b8"/><rect x="7" y="7" width="2" height="6" fill="#b45309"/><rect x="4" y="4" width="8" height="1" fill="#e2e8f0"/></svg>`,
+      vendor: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#e9d5ff"/><rect x="5" y="4" width="6" height="2" fill="#f97316"/><rect x="4" y="6" width="8" height="6" fill="#ea580c"/><rect x="5" y="8" width="6" height="2" fill="#fde047"/></svg>`,
+      tax_collector: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fef08a"/><rect x="4" y="5" width="8" height="8" fill="#f59e0b"/><rect x="6" y="3" width="4" height="2" fill="#b45309"/><rect x="7" y="7" width="2" height="4" fill="#fef9c3"/></svg>`
+    };
+
+    const PROF_COLORS = {
+      fisher: "bg-[#e0f2fe]",
+      carpenter: "bg-[#ffedd5]",
+      vendor: "bg-[#f3e8ff]",
+      tax_collector: "bg-[#fef9c3]"
+    };
+
+    const FALLBACK_DATA = {
+      professions: [
+        { id: "fisher", name: "加利利漁夫", base_wage_d: 1.0, stamina_cost_per_day: 28, roman_tax_rate: 0.20, purity_immune: false, starting_cash_d: 1.50, starting_honor: 10 },
+        { id: "carpenter", name: "拿撒勒木匠", base_wage_d: 1.4, stamina_cost_per_day: 25, roman_tax_rate: 0.20, purity_immune: false, starting_cash_d: 2.20, starting_honor: 15 },
+        { id: "vendor", name: "耶路撒冷小販", base_wage_d: 1.2, stamina_cost_per_day: 22, roman_tax_rate: 0.22, purity_immune: false, starting_cash_d: 2.00, starting_honor: 5 },
+        { id: "tax_collector", name: "關卡稅吏", base_wage_d: 2.4, stamina_cost_per_day: 18, roman_tax_rate: 0.10, purity_immune: true, starting_cash_d: 6.00, starting_honor: -35 }
+      ],
+      festivals: [
+        { id: "passover", name: "逾越節", pilgrimage_cost_d: 2.50, temple_tax_due_d: 2.00, honor_if_attended: 20, honor_if_missed: -15 },
+        { id: "pentecost", name: "五旬節", pilgrimage_cost_d: 1.50, temple_tax_due_d: 0.00, honor_if_attended: 12, honor_if_missed: -8 },
+        { id: "tabernacles", name: "住棚節", pilgrimage_cost_d: 2.20, temple_tax_due_d: 0.00, honor_if_attended: 18, honor_if_missed: -12 }
+      ],
+      gospel_events: [
+        {
+          id: "evt_01_capernaum_nets", title: "迦百農清晨的借船請求", scripture_ref: "路加福音 5:1-11",
+          trigger: { professions: ["fisher", "vendor"], min_day: 1 },
+          description: "你整夜勞作卻一無所獲，正拖著疲憊的身軀洗網。一位名叫耶穌的拿撒勒教師被群眾擠到岸邊，想借你的小船離岸講道。",
+          choices: [
+            { label: "借出小船並聽完講道", effects: { cash_d: 1.20, stamina: -10, purity: 0, honor: 8, faith: 12 }, outcome_text: "講道結束後你依言再次下網，意外滿載而歸，還了當日口糧債。" },
+            { label: "婉拒並趕去早市修補漁具", effects: { cash_d: 0.30, stamina: -5, purity: 0, honor: 0, faith: 0 }, outcome_text: "你保住了早市修網的時間，只勉強賺回一點零錢。" }
+          ]
+        },
+        {
+          id: "evt_02_roman_mile", title: "羅馬兵丁強徵一里路", scripture_ref: "馬太福音 5:41",
+          trigger: { professions: ["fisher", "carpenter", "vendor"], min_day: 2 },
+          description: "你正趕往市集賣貨，一名羅馬駐軍攔下你，命令你放下生計幫他背負重裝備走一里路。",
+          choices: [
+            { label: "默默背完一里路，再主動多走一里", effects: { cash_d: -0.50, stamina: -20, purity: 0, honor: 5, faith: 10 }, outcome_text: "雖然損失半天工錢，但兵丁對你的鎮定感到錯愕，沒有再刁難你。" },
+            { label: "只勉強走完規定的一里路", effects: { cash_d: -0.40, stamina: -12, purity: 0, honor: -2, faith: 0 }, outcome_text: "你保住了一點體力，但一路被兵丁喝斥催促，鄰里看見只覺屈辱。" }
+          ]
+        },
+        {
+          id: "evt_03_leper_road", title: "城外小路的麻瘋病人", scripture_ref: "馬可福音 1:40-45",
+          trigger: { professions: ["all"], min_day: 3 },
+          description: "你在城外遇見一名依律法被隔離的麻瘋病人，他遠遠跪下哀求你分給他半塊大麥餅與清水。",
+          choices: [
+            { label: "走近把餅與水遞給他", effects: { cash_d: -0.25, stamina: -5, purity: -65, honor: -10, faith: 15 }, outcome_text: "你救助了他，但因近距離接觸不潔之人而陷入重度不潔，短期內無法進市集。" },
+            { label: "隔遠丟下零錢後迅速繞道", effects: { cash_d: -0.10, stamina: 0, purity: 0, honor: 2, faith: -5 }, outcome_text: "你嚴格守住了禮儀潔淨，能繼續當天的工作，但心頭總有些沉重。" }
+          ]
+        },
+        {
+          id: "evt_04_sabbath_grain", title: "安息日田間的飢餓", scripture_ref: "馬可福音 2:23-28",
+          trigger: { is_sabbath: true },
+          description: "安息日午後你飢腸轆轆地經過麥田。路旁有成熟麥穗，但遠處站著幾位正在觀察的法利賽人。",
+          choices: [
+            { label: "掐幾把麥穗搓著充飢", effects: { cash_d: 0, stamina: 15, purity: -25, honor: -12, faith: 4 }, outcome_text: "你恢復了體力，卻被法利賽人記上一筆「安息日收割」的違規名聲。" },
+            { label: "忍飢挨餓直到日落", effects: { cash_d: 0, stamina: -18, purity: 0, honor: 8, faith: 0 }, outcome_text: "你贏得了敬虔的口碑，但體力大幅下滑，隔天工作恐受影響。" }
+          ]
+        },
+        {
+          id: "evt_05_jericho_road", title: "耶利哥下坡路的倒臥旅人", scripture_ref: "路加福音 10:25-37",
+          trigger: { professions: ["all"], min_day: 4 },
+          description: "山路上躺著一名被強盜打傷的旅人。若他已經斷氣，觸碰死屍將讓你陷入七天重度不潔。",
+          choices: [
+            { label: "冒著不潔風險上前包紮並送醫", effects: { cash_d: -0.60, stamina: -15, purity: -40, honor: 10, faith: 18 }, outcome_text: "旅人還有氣息！你花錢託客店照料他，雖因血污陷入輕度不潔，卻救回一條命。" },
+            { label: "從路對面快步走過", effects: { cash_d: 0, stamina: 0, purity: 0, honor: 0, faith: -12 }, outcome_text: "你保住了潔淨與行程，但那道身影久久留在腦海裡。" }
+          ]
+        },
+        {
+          id: "evt_06_temple_moneychanger", title: "聖殿外院的兌換銀錢風波", scripture_ref: "約翰福音 2:13-17",
+          trigger: { professions: ["all"], min_day: 5 },
+          description: "你拿著羅馬銀幣去聖殿換推羅銀幣繳稅，兌換商硬要多收高額手續費。此時外院突然傳來推翻桌子的巨大聲響。",
+          choices: [
+            { label: "趁混亂暫緩兌換，留下觀察發生什麼事", effects: { cash_d: 0, stamina: -5, purity: 0, honor: -3, faith: 12 }, outcome_text: "你親眼目睹拿撒勒人斥責聖殿成為買賣之地，祭司階級對圍觀者極為不滿。" },
+            { label: "趕緊付清手續費完成繳稅離場", effects: { cash_d: -0.50, stamina: 0, purity: 5, honor: 6, faith: -2 }, outcome_text: "你破了財，但順利在衝突擴大前完成了義務。" }
+          ]
+        },
+        {
+          id: "evt_07_tax_banquet", title: "稅吏家的罪人宴席", scripture_ref: "路加福音 5:27-32",
+          trigger: { professions: ["fisher", "carpenter", "vendor"], min_day: 3 },
+          description: "城裡的稅吏擺設豐盛筵席並邀請你入席，不僅能省下伙食費，還能結識願意給高價外包工的羅馬商賈。",
+          choices: [
+            { label: "赴宴並順道接下外包工作", effects: { cash_d: 0.90, stamina: 15, purity: -30, honor: -18, faith: 3 }, outcome_text: "你吃飽喝足又賺到額外工錢，但因與稅吏同席，被鄰里視為輕度不潔。" },
+            { label: "公開拒絕以維持敬虔名聲", effects: { cash_d: -0.45, stamina: 0, purity: 0, honor: 10, faith: 0 }, outcome_text: "會堂長老對你的節操表示讚許，但你當晚還是得自己掏錢買餅。" }
+          ]
+        },
+        {
+          id: "evt_08_hemorrhage_crowd", title: "擁擠人群中的觸碰", scripture_ref: "馬可福音 5:25-34",
+          trigger: { professions: ["all"], min_day: 2 },
+          description: "窄巷裡大批群眾湧向一位行神蹟的教師。一名患血漏的婦人從你身側擠過並碰到了你的衣角，依律法這會使你直到日落前都不潔。",
+          choices: [
+            { label: "不追究她，並花錢去浸禮池潔淨", effects: { cash_d: -0.10, stamina: -5, purity: 10, honor: 4, faith: 10 }, outcome_text: "你沒有當眾羞辱那名婦人，隨後聽聞她竟在觸摸耶穌衣裳後痊癒了。" },
+            { label: "當眾喝斥她並要求賠償損失", effects: { cash_d: 0.15, stamina: 0, purity: -25, honor: 2, faith: -10 }, outcome_text: "你索討了一點補償，但直到日落前仍被視為輕度不潔。" }
+          ]
+        },
+        {
+          id: "evt_09_widow_mites", title: "聖殿銀庫前的兩個小錢", scripture_ref: "馬可福音 12:41-44",
+          trigger: { max_cash_d: 1.50 },
+          description: "你手頭緊到只剩零星銅錢，站在聖殿奉獻箱前看著富人倒出大把銀幣，身旁的文士與祭司正看著每位走上前的人。",
+          choices: [
+            { label: "投下兩個小錢（0.03 D）作為奉獻", effects: { cash_d: -0.03, stamina: -10, purity: 0, honor: 5, faith: 15 }, outcome_text: "你今晚可能得挨餓，但在場那位拿撒勒教師似乎注視並肯定了你的心意。" },
+            { label: "默默收起小錢去買半塊大麥餅", effects: { cash_d: 0, stamina: 5, purity: 0, honor: -5, faith: 0 }, outcome_text: "你填飽了肚子，但身旁幾位富人的眼神讓你感到一陣羞恥。" }
+          ]
+        },
+        {
+          id: "evt_10_five_loaves", title: "加利利野地的五餅二魚", scripture_ref: "約翰福音 6:1-14",
+          trigger: { professions: ["fisher", "vendor"], min_day: 4 },
+          description: "你背著價值 1.20 D 的五個大麥餅和兩條魚準備賣給渡湖旅客，卻遇見數千人在山坡聽道直到黃昏，門徒正詢問誰願意分出食物。",
+          choices: [
+            { label: "交出全部餅和魚分給眾人", effects: { cash_d: -1.20, stamina: 10, purity: 0, honor: 15, faith: 20 }, outcome_text: "原本只夠幾人果腹的食物竟讓全場吃飽，你自己也分得一頓飽餐並見證了神蹟。" },
+            { label: "趁人群散開前高價賣給飢餓的聽眾", effects: { cash_d: 1.60, stamina: -5, purity: 0, honor: -10, faith: -8 }, outcome_text: "你大賺了一筆，但眾人看你的眼神只覺得你像個冷漠的趁火打劫者。" }
+          ]
+        }
+      ]
+    };
+
+    const DAY_NAMES = ["週日", "週一", "週二", "週三", "週四", "週五（預備日）", "週六（安息日）"];
+    let gameData = FALLBACK_DATA;
+    let state = null;
+
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    async function loadExternalData() {
+      const badge = document.getElementById("data-source-badge");
+      try {
+        const [pRes, fRes, eRes] = await Promise.all([
+          fetch("./data/professions.json"),
+          fetch("./data/festivals.json"),
+          fetch("./data/gospel_events.json")
+        ]);
+        if (pRes.ok && fRes.ok && eRes.ok) {
+          const [pJson, fJson, eJson] = await Promise.all([pRes.json(), fRes.json(), eRes.json()]);
+          if (pJson.professions && fJson.festivals && eJson.gospel_events) {
+            gameData = {
+              professions: pJson.professions,
+              festivals: fJson.festivals,
+              gospel_events: eJson.gospel_events
+            };
+            badge.textContent = "已讀取 /data/*.json";
+            badge.className = "pixel-badge text-xs px-2.5 py-1 bg-[#4ade80] text-[#1e1b4b] font-bold";
+          }
+        }
+      } catch (_) {
+        badge.textContent = "離線內建資料";
+      }
+      renderProfessions();
+    }
+
+    function renderProfessions() {
+      const grid = document.getElementById("profession-grid");
+      grid.innerHTML = "";
+      gameData.professions.forEach(p => {
+        const card = document.createElement("button");
+        card.type = "button";
+        const bgCls = PROF_COLORS[p.id] || "bg-white";
+        const avatar = PIXEL_AVATARS[p.id] || "";
+        card.className = `pixel-btn ${bgCls} p-4 text-left flex flex-col justify-between gap-3`;
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            ${avatar}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-lg font-bold text-[#1e1b4b]">${p.name}</h3>
+                <span class="pixel-badge font-pixel-en text-xs font-bold px-2 py-0.5 bg-[#fde047] text-[#1e1b4b] shrink-0">${p.base_wage_d.toFixed(1)} D/日</span>
+              </div>
+              <div class="text-xs text-[#334155] mt-2 space-y-1">
+                <div>起始現金：${p.starting_cash_d.toFixed(2)} D · 榮譽：${p.starting_honor >= 0 ? "+" : ""}${p.starting_honor}</div>
+                <div>羅馬抽成：${Math.round(p.roman_tax_rate * 100)}% · 每日耗體力：${p.stamina_cost_per_day}</div>
+              </div>
+            </div>
+          </div>
+          <div class="text-xs font-bold text-[#1d4ed8] self-end">▶ 選擇此出身開始</div>
+        `;
+        card.addEventListener("click", () => startGame(p));
+        grid.appendChild(card);
+      });
+    }
+
+    function startGame(prof) {
+      state = {
+        prof: prof,
+        totalDays: 1,
+        week: 1,
+        dayOfWeek: 0,
+        cash: prof.starting_cash_d,
+        stamina: 100,
+        purity: 100,
+        honor: prof.starting_honor,
+        faith: 0,
+        weekGross: 0,
+        seenEvents: new Set(),
+        logs: [],
+        phase: "action"
+      };
+      addLog(`你以「${prof.name}」的身分開始了加利利與猶太地的像素人生。`, "info");
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-game").classList.remove("hidden");
+      document.getElementById("screen-game").classList.add("flex");
+      document.getElementById("btn-reset").classList.remove("hidden");
+      renderAll();
+    }
+
+    function addLog(text, type = "normal") {
+      state.logs.unshift({ day: `W${state.week} ${DAY_NAMES[state.dayOfWeek].slice(0, 2)}`, text, type });
+      if (state.logs.length > 40) state.logs.pop();
+    }
+
+    function getEfficiency() {
+      if (state.stamina >= 60) return 1.0;
+      if (state.stamina >= 30) return 0.8;
+      return 0.5;
+    }
+
+    function getPurityMultiplier() {
+      if (state.prof.purity_immune) return 1.0;
+      if (state.purity >= 80) return 1.0;
+      if (state.purity >= 40) return 0.85;
+      return 0.30;
+    }
+
+    function getPurityLabel() {
+      if (state.purity >= 80) return { text: "潔淨 (Tahor)", cls: "text-[#166534]", bar: "#0284c7" };
+      if (state.purity >= 40) return { text: "輕度不潔 (85%)", cls: "text-[#b45309]", bar: "#f59e0b" };
+      return { text: "重度隔離 (30%)", cls: "text-[#dc2626]", bar: "#ef4444" };
+    }
+
+    function renderAll() {
+      document.getElementById("day-badge").textContent = `第 ${state.week} 週 · ${DAY_NAMES[state.dayOfWeek]}`;
+      document.getElementById("role-title").textContent = state.prof.name;
+      const daysToPassover = Math.max(0, 15 - state.totalDays);
+      document.getElementById("festival-countdown").textContent =
+        daysToPassover > 0
+          ? `距離「逾越節」還有 ${daysToPassover} 天（建議預留 4.50 D）`
+          : "逾越節朝聖期間：物價上漲，羅馬駐軍加強巡邏";
+      document.getElementById("week-gross-badge").textContent = `本週已賺 ${state.weekGross.toFixed(2)} D`;
+
+      const cashEl = document.getElementById("stat-cash");
+      cashEl.textContent = `${state.cash.toFixed(2)} D`;
+      cashEl.className = `font-pixel-en text-xl font-bold mt-1 tabular-nums ${state.cash < 0 ? "text-[#dc2626]" : "text-[#1e1b4b]"}`;
+
+      document.getElementById("stat-stamina").textContent = `${state.stamina} / 100`;
+      const barStamina = document.getElementById("bar-stamina");
+      barStamina.style.width = `${state.stamina}%`;
+      barStamina.style.backgroundColor = state.stamina >= 60 ? "#22c55e" : state.stamina >= 30 ? "#f59e0b" : "#ef4444";
+
+      const eff = getEfficiency();
+      const effEl = document.getElementById("stat-stamina-eff");
+      effEl.textContent = `勞動效率 ${Math.round(eff * 100)}%`;
+      effEl.className = `text-[11px] font-bold mt-1 ${eff < 0.8 ? "text-[#dc2626]" : eff < 1 ? "text-[#b45309]" : "text-[#14532d]"}`;
+
+      document.getElementById("stat-purity").textContent = `${state.purity} / 100`;
+      const pInfo = getPurityLabel();
+      const barPurity = document.getElementById("bar-purity");
+      barPurity.style.width = `${state.purity}%`;
+      barPurity.style.backgroundColor = pInfo.bar;
+      const pBadge = document.getElementById("stat-purity-badge");
+      pBadge.textContent = pInfo.text;
+      pBadge.className = `text-[11px] font-bold mt-1 ${pInfo.cls}`;
+
+      document.getElementById("stat-honor").textContent = `${state.honor >= 0 ? "+" : ""}${state.honor}`;
+      document.getElementById("stat-faith").textContent = `靈性 ${state.faith}`;
+      document.getElementById("stat-honor-desc").textContent =
+        state.honor >= 20 ? "會堂與鄰里敬重" : state.honor >= 0 ? "鄰里評價尚可" : "被視為罪人或違規者";
+
+      document.getElementById("panel-action").classList.toggle("hidden", state.phase !== "action");
+      document.getElementById("panel-event").classList.toggle("hidden", state.phase !== "event");
+      document.getElementById("panel-event").classList.toggle("flex", state.phase === "event");
+      document.getElementById("panel-tax").classList.toggle("hidden", state.phase !== "tax");
+      document.getElementById("panel-tax").classList.toggle("flex", state.phase === "tax");
+      document.getElementById("panel-gameover").classList.toggle("hidden", state.phase !== "gameover");
+      document.getElementById("panel-gameover").classList.toggle("flex", state.phase === "gameover");
+
+      if (state.phase === "action") renderActionPanel();
+      renderLogs();
+    }
+
+    function renderActionPanel() {
+      const isSabbath = state.dayOfWeek === 6;
+      const isFriday = state.dayOfWeek === 5;
+      const heading = document.getElementById("action-heading");
+      const sub = document.getElementById("action-sub");
+      const btns = document.getElementById("action-buttons");
+      const rationWrap = document.getElementById("ration-toggle-wrap");
+
+      rationWrap.classList.toggle("hidden", isSabbath);
+      btns.innerHTML = "";
+
+      if (isSabbath) {
+        heading.textContent = "★ 今日是安息日（Shabbat）";
+        sub.textContent = "律法規定安息日不可做工與遠行。你可以守安息日恢復體力，或冒險接黑市工作。";
+        addActionBtn(btns, "謹守安息日", "收入 0 D · 體力 +35 · 榮譽 +5", "bg-[#4ade80] text-[#1e1b4b]", () => {
+          state.stamina = clamp(state.stamina + 35, 0, 100);
+          state.honor = clamp(state.honor + 5, -100, 100);
+          addLog("你謹守安息日，在會堂聽經休息，體力與榮譽皆獲得恢復。", "good");
+          afterActionPhase(true);
+        });
+        const illegalEarn = (state.prof.base_wage_d * 0.7).toFixed(2);
+        addActionBtn(btns, "冒險違規做工", `收入 +${illegalEarn} D · 榮譽 -15 · 潔淨 -25`, "bg-[#fca5a5] text-[#1e1b4b]", () => {
+          const earn = state.prof.base_wage_d * 0.7;
+          state.cash += earn;
+          state.weekGross += earn;
+          state.stamina = clamp(state.stamina - 15, 0, 100);
+          state.honor = clamp(state.honor - 15, -100, 100);
+          state.purity = clamp(state.purity - 25, 0, 100);
+          addLog(`你在安息日私下做工賺得 ${earn.toFixed(2)} D，但遭到鄰里指責並陷入輕度不潔。`, "warn");
+          afterActionPhase(true);
+        });
+      } else {
+        heading.textContent = isFriday ? "▶ 週五預備日（需備雙倍口糧 0.90 D）" : "▶ 今日行程安排";
+        sub.textContent = `預期正常日薪約 ${(state.prof.base_wage_d * getEfficiency() * getPurityMultiplier()).toFixed(2)} D（已計入體力與潔淨修正）。`;
+
+        const expectedEarn = (state.prof.base_wage_d * getEfficiency() * getPurityMultiplier()).toFixed(2);
+        addActionBtn(btns, "正常勞作賺取生計", `預估 +${expectedEarn} D · 體力 -${state.prof.stamina_cost_per_day}`, "bg-[#38bdf8] text-[#1e1b4b]", () => {
+          const earn = state.prof.base_wage_d * getEfficiency() * getPurityMultiplier();
+          state.cash += earn;
+          state.weekGross += earn;
+          state.stamina = clamp(state.stamina - state.prof.stamina_cost_per_day, 0, 100);
+          applyDailyFood(isFriday);
+          addLog(`你辛勤工作了一天，賺得 ${earn.toFixed(2)} D。`, "normal");
+          afterActionPhase(false);
+        });
+
+        addActionBtn(btns, "休養恢復體力", "收入 0 D · 體力 +20", "bg-[#fde047] text-[#1e1b4b]", () => {
+          state.stamina = clamp(state.stamina + 20, 0, 100);
+          applyDailyFood(isFriday);
+          addLog("你留在家中修補衣物並休息，恢復了 20 點體力。", "normal");
+          afterActionPhase(false);
+        });
+
+        if (state.purity < 80 && state.purity >= 40) {
+          addActionBtn(btns, "前往浸禮池（Mikveh）潔淨", "花費 0.10 D · 潔淨度恢復至 100", "bg-[#a7f3d0] text-[#1e1b4b]", () => {
+            state.cash -= 0.10;
+            state.purity = 100;
+            applyDailyFood(isFriday);
+            addLog("你花費 0.10 D 進入浸禮池沐浴並等到日落，恢復了禮儀潔淨。", "good");
+            afterActionPhase(false);
+          });
+        }
+
+        if (state.purity < 40) {
+          addActionBtn(btns, "赴聖殿請祭司潔淨獻祭", "花費 1.50 D · 解除重度隔離", "bg-[#fdba74] text-[#1e1b4b]", () => {
+            state.cash -= 1.50;
+            state.purity = 90;
+            applyDailyFood(isFriday);
+            addLog("你花費 1.50 D 完成祭司檢驗與潔淨獻祭，重獲社群接納。", "good");
+            afterActionPhase(false);
+          });
+        }
+      }
+    }
+
+    function addActionBtn(container, title, subtitle, cls, onClick) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `pixel-btn p-3.5 text-left flex flex-col gap-1 ${cls}`;
+      btn.innerHTML = `<span class="text-sm font-bold">${title}</span><span class="text-xs font-bold opacity-85">${subtitle}</span>`;
+      btn.addEventListener("click", onClick);
+      container.appendChild(btn);
+    }
+
+    function applyDailyFood(isFriday) {
+      const half = document.getElementById("chk-half-ration").checked;
+      let cost = half ? 0.25 : 0.45;
+      if (isFriday) cost *= 2;
+      state.cash -= cost;
+      if (half) {
+        state.stamina = clamp(state.stamina - 15, 0, 100);
+        addLog(`今日減半進食（支出 ${cost.toFixed(2)} D），但因飢餓額外消耗 15 點體力。`, "warn");
+      } else if (isFriday) {
+        addLog(`週五預備安息日雙倍伙食，支出 ${cost.toFixed(2)} D。`, "normal");
+      }
+      document.getElementById("chk-half-ration").checked = false;
+    }
+
+    function afterActionPhase(isSabbathDay) {
+      if (checkGameOver()) return;
+      if (Math.random() < 0.65) {
+        const evt = pickEligibleEvent(isSabbathDay);
+        if (evt) {
+          showEvent(evt);
+          return;
+        }
+      }
+      advanceDay();
+    }
+
+    function pickEligibleEvent(isSabbathDay) {
+      const candidates = gameData.gospel_events.filter(e => {
+        if (state.seenEvents.has(e.id)) return false;
+        const t = e.trigger || {};
+        if (t.is_sabbath && !isSabbathDay) return false;
+        if (!t.is_sabbath && isSabbathDay) return false;
+        if (t.min_day && state.totalDays < t.min_day) return false;
+        if (typeof t.max_cash_d === "number" && state.cash > t.max_cash_d) return false;
+        if (t.professions && !t.professions.includes("all") && !t.professions.includes(state.prof.id)) return false;
+        return true;
+      });
+      if (candidates.length === 0) return null;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function showEvent(evt) {
+      state.phase = "event";
+      state.seenEvents.add(evt.id);
+      document.getElementById("event-title").textContent = evt.title;
+      document.getElementById("event-ref").textContent = evt.scripture_ref;
+      document.getElementById("event-desc").textContent = evt.description;
+      const choicesEl = document.getElementById("event-choices");
+      choicesEl.innerHTML = "";
+      evt.choices.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const bg = idx === 0 ? "bg-[#bbf7d0]" : "bg-[#e0f2fe]";
+        btn.className = `pixel-btn p-3.5 ${bg} text-left`;
+        const effTags = [];
+        if (c.effects.cash_d) effTags.push(`金錢 ${c.effects.cash_d > 0 ? "+" : ""}${c.effects.cash_d.toFixed(2)} D`);
+        if (c.effects.stamina) effTags.push(`體力 ${c.effects.stamina > 0 ? "+" : ""}${c.effects.stamina}`);
+        if (c.effects.purity) effTags.push(`潔淨 ${c.effects.purity > 0 ? "+" : ""}${c.effects.purity}`);
+        if (c.effects.honor) effTags.push(`榮譽 ${c.effects.honor > 0 ? "+" : ""}${c.effects.honor}`);
+        if (c.effects.faith) effTags.push(`靈性 +${c.effects.faith}`);
+        btn.innerHTML = `
+          <div class="text-sm font-bold text-[#1e1b4b]">▶ ${c.label}</div>
+          <div class="text-xs font-bold text-[#334155] mt-1">${effTags.join(" · ") || "無數值變動"}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.cash += c.effects.cash_d || 0;
+          state.stamina = clamp(state.stamina + (c.effects.stamina || 0), 0, 100);
+          state.purity = clamp(state.purity + (c.effects.purity || 0), 0, 100);
+          state.honor = clamp(state.honor + (c.effects.honor || 0), -100, 100);
+          state.faith += c.effects.faith || 0;
+          addLog(`【${evt.title}】${c.outcome_text}`, "event");
+          if (checkGameOver()) return;
+          advanceDay();
+        });
+        choicesEl.appendChild(btn);
+      });
+      renderAll();
+    }
+
+    function advanceDay() {
+      if (state.dayOfWeek === 6) {
+        showTaxSettlement();
+        return;
+      }
+      state.dayOfWeek += 1;
+      state.totalDays += 1;
+      state.phase = "action";
+      renderAll();
+    }
+
+    function showTaxSettlement() {
+      state.phase = "tax";
+      const romanFixed = 0.35;
+      const romanVar = state.weekGross * state.prof.roman_tax_rate;
+      const romanTotal = romanFixed + romanVar;
+      const templeFixed = 0.04;
+      const tithe = state.weekGross * 0.10;
+      const templeTotal = templeFixed + tithe;
+
+      document.getElementById("tax-breakdown").innerHTML = `
+        <div class="flex justify-between"><span>本週總勞動收入：</span><span class="font-bold">${state.weekGross.toFixed(2)} D</span></div>
+        <div class="flex justify-between text-[#dc2626]"><span>羅馬固定稅 + 關稅 (${Math.round(state.prof.roman_tax_rate * 100)}%)：</span><span class="font-bold">-${romanTotal.toFixed(2)} D</span></div>
+        <div class="flex justify-between text-[#b45309]"><span>聖殿半舍客勒攤提 + 什一奉獻 (10%)：</span><span class="font-bold">-${templeTotal.toFixed(2)} D</span></div>
+      `;
+
+      document.getElementById("btn-pay-full-tithe").onclick = () => {
+        state.cash -= (romanTotal + templeTotal);
+        state.honor = clamp(state.honor + 3, -100, 100);
+        addLog(`第 ${state.week} 週結算：繳清羅馬稅 ${romanTotal.toFixed(2)} D 與聖殿奉獻 ${templeTotal.toFixed(2)} D。`, "normal");
+        finishWeek();
+      };
+      document.getElementById("btn-skip-tithe").onclick = () => {
+        state.cash -= (romanTotal + templeFixed);
+        state.honor = clamp(state.honor - 6, -100, 100);
+        addLog(`第 ${state.week} 週結算：僅繳納羅馬稅 ${romanTotal.toFixed(2)} D 與聖殿基本稅，免除什一奉獻（榮譽 -6）。`, "warn");
+        finishWeek();
+      };
+      renderAll();
+    }
+
+    function finishWeek() {
+      if (checkGameOver()) return;
+      state.week += 1;
+      state.dayOfWeek = 0;
+      state.totalDays += 1;
+      state.weekGross = 0;
+      state.phase = "action";
+      renderAll();
+    }
+
+    function checkGameOver() {
+      if (state.cash < -3.0) {
+        triggerGameOver("負債累累，遭到債主變賣田產", `你在第 ${state.week} 週負債達到 ${state.cash.toFixed(2)} D，無力償還羅馬稅與債款。`);
+        return true;
+      }
+      if (state.stamina <= 0) {
+        triggerGameOver("積勞成疾，倒臥在加利利路旁", `你在第 ${state.week} 週體力耗盡，在缺乏醫療的時代失去了工作能力。`);
+        return true;
+      }
+      return false;
+    }
+
+    function triggerGameOver(title, desc) {
+      state.phase = "gameover";
+      document.getElementById("gameover-title").textContent = title;
+      document.getElementById("gameover-desc").textContent = `${desc} 本局累計靈性 ${state.faith}、最終榮譽 ${state.honor}。`;
+      renderAll();
+    }
+
+    function renderLogs() {
+      const list = document.getElementById("log-list");
+      list.innerHTML = "";
+      state.logs.forEach(item => {
+        const div = document.createElement("div");
+        const borderCls =
+          item.type === "event" ? "border-l-4 border-[#f97316] pl-2.5 bg-[#fef3c7] py-1.5" :
+          item.type === "warn" ? "border-l-4 border-[#ef4444] pl-2.5 bg-[#fee2e2] py-1" :
+          item.type === "good" ? "border-l-4 border-[#22c55e] pl-2.5 bg-[#dcfce7] py-1" :
+          "border-l-4 border-[#38bdf8] pl-2.5 py-1";
+        div.className = borderCls;
+        div.innerHTML = `<span class="font-bold text-[#1e40af] mr-1">[${item.day}]</span><span class="text-[#1e1b4b]">${item.text}</span>`;
+        list.appendChild(div);
+      });
+    }
+
+    function resetToStart() {
+      state = null;
+      document.getElementById("screen-game").classList.add("hidden");
+      document.getElementById("screen-game").classList.remove("flex");
+      document.getElementById("screen-start").classList.remove("hidden");
+      document.getElementById("btn-reset").classList.add("hidden");
+    }
+
+    document.getElementById("btn-reset").addEventListener("click", resetToStart);
+    document.getElementById("btn-restart-final").addEventListener("click", resetToStart);
+
+    window.addEventListener("DOMContentLoaded", loadExternalData);
+  </script>
+</body>
+</html>
