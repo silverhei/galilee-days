@@ -1,0 +1,48 @@
+{
+  "professions": [
+    {
+      "id": "fisher",
+      "name": "加利利漁夫",
+      "base_wage_d": 1.0,
+      "stamina_cost_per_day": 28,
+      "roman_tax_rate": 0.20,
+      "purity_immune": false,
+      "starting_cash_d": 1.50,
+      "starting_honor": 10,
+      "faction_modifiers": { "pharisees": 0, "temple": 0, "rome": -5, "zealots": 5 }
+    },
+    {
+      "id": "carpenter",
+      "name": "拿撒勒木匠",
+      "base_wage_d": 1.4,
+      "stamina_cost_per_day": 25,
+      "roman_tax_rate": 0.20,
+      "purity_immune": false,
+      "starting_cash_d": 2.20,
+      "starting_honor": 15,
+      "faction_modifiers": { "pharisees": 5, "temple": 0, "rome": 0, "zealots": 0 }
+    },
+    {
+      "id": "vendor",
+      "name": "耶路撒冷小販",
+      "base_wage_d": 1.2,
+      "stamina_cost_per_day": 22,
+      "roman_tax_rate": 0.22,
+      "purity_immune": false,
+      "starting_cash_d": 2.00,
+      "starting_honor": 5,
+      "faction_modifiers": { "pharisees": 0, "temple": 10, "rome": -5, "zealots": 0 }
+    },
+    {
+      "id": "tax_collector",
+      "name": "關卡稅吏",
+      "base_wage_d": 2.4,
+      "stamina_cost_per_day": 18,
+      "roman_tax_rate": 0.10,
+      "purity_immune": true,
+      "starting_cash_d": 6.00,
+      "starting_honor": -35,
+      "faction_modifiers": { "pharisees": -30, "temple": -20, "rome": 25, "zealots": -40 }
+    }
+  ]
+}

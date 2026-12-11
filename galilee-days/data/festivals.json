@@ -1,0 +1,40 @@
+{
+  "festivals": [
+    {
+      "id": "passover",
+      "name": "逾越節（Pesach）",
+      "hebrew_month": "尼散月（Nisan）",
+      "duration_days": 7,
+      "pilgrimage_cost_d": 2.50,
+      "temple_tax_due_d": 2.00,
+      "market_price_multiplier": 1.35,
+      "roman_alert_level": "high",
+      "honor_if_attended": 20,
+      "honor_if_missed": -15
+    },
+    {
+      "id": "pentecost",
+      "name": "五旬節／七七節（Shavuot）",
+      "hebrew_month": "西彎月（Sivan）",
+      "duration_days": 1,
+      "pilgrimage_cost_d": 1.50,
+      "temple_tax_due_d": 0.00,
+      "market_price_multiplier": 1.15,
+      "roman_alert_level": "medium",
+      "honor_if_attended": 12,
+      "honor_if_missed": -8
+    },
+    {
+      "id": "tabernacles",
+      "name": "住棚節（Sukkot）",
+      "hebrew_month": "提斯利月（Tishri）",
+      "duration_days": 7,
+      "pilgrimage_cost_d": 2.20,
+      "temple_tax_due_d": 0.00,
+      "market_price_multiplier": 1.25,
+      "roman_alert_level": "medium",
+      "honor_if_attended": 18,
+      "honor_if_missed": -12
+    }
+  ]
+}

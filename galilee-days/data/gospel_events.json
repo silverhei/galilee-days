@@ -1,0 +1,194 @@
+{
+  "gospel_events": [
+    {
+      "id": "evt_01_capernaum_nets",
+      "title": "迦百農清晨的借船請求",
+      "scripture_ref": "路加福音 5:1-11",
+      "trigger": { "professions": ["fisher", "vendor"], "min_day": 1 },
+      "description": "你整夜勞作卻一無所獲，正拖著疲憊的身軀洗網。一位名叫耶穌的拿撒勒教師被群眾擠到岸邊，想借你的小船離岸講道。",
+      "choices": [
+        {
+          "label": "借出小船並聽完講道",
+          "effects": { "cash_d": 1.20, "stamina": -10, "purity": 0, "honor": 8, "faith": 12 },
+          "outcome_text": "講道結束後你依言再次下網，意外滿載而歸，還了當日口糧債。"
+        },
+        {
+          "label": "婉拒並趕去早市修補漁具",
+          "effects": { "cash_d": 0.30, "stamina": -5, "purity": 0, "honor": 0, "faith": 0 },
+          "outcome_text": "你保住了早市修網的時間，只勉強賺回一點零錢。"
+        }
+      ]
+    },
+    {
+      "id": "evt_02_roman_mile",
+      "title": "羅馬兵丁強徵一里路",
+      "scripture_ref": "馬太福音 5:41",
+      "trigger": { "professions": ["fisher", "carpenter", "vendor"], "min_day": 2 },
+      "description": "你正趕往市集賣貨，一名羅馬駐軍攔下你，命令你放下生計幫他背負重裝備走一里路。",
+      "choices": [
+        {
+          "label": "默默背完一里路，再主動多走一里",
+          "effects": { "cash_d": -0.50, "stamina": -20, "purity": 0, "honor": 5, "faith": 10 },
+          "outcome_text": "雖然損失半天工錢，但兵丁對你的鎮定感到錯愕，沒有再刁難你。"
+        },
+        {
+          "label": "只勉強走完規定的一里路",
+          "effects": { "cash_d": -0.40, "stamina": -12, "purity": 0, "honor": -2, "faith": 0 },
+          "outcome_text": "你保住了一點體力，但一路被兵丁喝斥催促，鄰里看見只覺屈辱。"
+        }
+      ]
+    },
+    {
+      "id": "evt_03_leper_road",
+      "title": "城外小路的麻瘋病人",
+      "scripture_ref": "馬可福音 1:40-45",
+      "trigger": { "professions": ["all"], "min_day": 3 },
+      "description": "你在城外遇見一名依律法被隔離的麻瘋病人，他遠遠跪下哀求你分給他半塊大麥餅與清水。",
+      "choices": [
+        {
+          "label": "走近把餅與水遞給他",
+          "effects": { "cash_d": -0.25, "stamina": -5, "purity": -65, "honor": -10, "faith": 15 },
+          "outcome_text": "你救助了他，但因近距離接觸不潔之人而陷入重度不潔，短期內無法進市集。"
+        },
+        {
+          "label": "隔遠丟下零錢後迅速繞道",
+          "effects": { "cash_d": -0.10, "stamina": 0, "purity": 0, "honor": 2, "faith": -5 },
+          "outcome_text": "你嚴格守住了禮儀潔淨，能繼續當天的工作，但心頭總有些沉重。"
+        }
+      ]
+    },
+    {
+      "id": "evt_04_sabbath_grain",
+      "title": "安息日田間的飢餓",
+      "scripture_ref": "馬可福音 2:23-28",
+      "trigger": { "is_sabbath": true },
+      "description": "週五預備不足，安息日午後你飢腸轆轆地經過麥田。路旁有成熟麥穗，但遠處站著幾位正在觀察的法利賽人。",
+      "choices": [
+        {
+          "label": "掐幾把麥穗搓著充飢",
+          "effects": { "cash_d": 0, "stamina": 15, "purity": -25, "honor": -12, "faith": 4 },
+          "outcome_text": "你恢復了體力，卻被法利賽人記上一筆「安息日收割」的違規名聲。"
+        },
+        {
+          "label": "忍飢挨餓直到日落",
+          "effects": { "cash_d": 0, "stamina": -18, "purity": 0, "honor": 8, "faith": 0 },
+          "outcome_text": "你贏得了敬虔的口碑，但體力大幅下滑，隔天工作恐受影響。"
+        }
+      ]
+    },
+    {
+      "id": "evt_05_jericho_road",
+      "title": "耶利哥下坡路的倒臥旅人",
+      "scripture_ref": "路加福音 10:25-37",
+      "trigger": { "professions": ["all"], "near_festival": true },
+      "description": "前往耶路撒冷的山路上，一名旅人被強盜打傷倒臥血泊中，一動也不動。若他已經斷氣，觸碰死屍將讓你陷入七天重度不潔，錯過節期。",
+      "choices": [
+        {
+          "label": "冒著不潔風險上前包紮並送醫",
+          "effects": { "cash_d": -0.60, "stamina": -15, "purity": -40, "honor": 10, "faith": 18 },
+          "outcome_text": "旅人還有氣息！你花錢託客店照料他，雖因血污陷入輕度不潔，卻救回一條命。"
+        },
+        {
+          "label": "從路對面快步走過",
+          "effects": { "cash_d": 0, "stamina": 0, "purity": 0, "honor": 0, "faith": -12 },
+          "outcome_text": "你保住了潔淨與朝聖行程，但那道身影久久留在腦海裡。"
+        }
+      ]
+    },
+    {
+      "id": "evt_06_temple_moneychanger",
+      "title": "聖殿外院的兌換銀錢風波",
+      "scripture_ref": "約翰福音 2:13-17",
+      "trigger": { "festival_id": "passover" },
+      "description": "你拿著印有凱撒頭像的羅馬銀幣去聖殿換推羅銀幣繳稅，兌換商硬要多收 25% 手續費。就在此時，外院突然傳來推翻桌子的巨大聲響。",
+      "choices": [
+        {
+          "label": "趁混亂暫緩兌換，留下觀察發生什麼事",
+          "effects": { "cash_d": 0, "stamina": -5, "purity": 0, "honor": -3, "faith": 12 },
+          "outcome_text": "你親眼目睹拿撒勒人斥責聖殿成為買賣之地，祭司階級對圍觀者極為不滿。"
+        },
+        {
+          "label": "趕緊付清高額手續費完成繳稅離場",
+          "effects": { "cash_d": -0.50, "stamina": 0, "purity": 5, "honor": 6, "faith": -2 },
+          "outcome_text": "你破了財，但順利在衝突擴大前完成了節期義務。"
+        }
+      ]
+    },
+    {
+      "id": "evt_07_tax_banquet",
+      "title": "稅吏家的罪人宴席",
+      "scripture_ref": "路加福音 5:27-32",
+      "trigger": { "professions": ["fisher", "carpenter", "vendor"], "min_day": 4 },
+      "description": "城裡的稅吏擺設豐盛筵席並邀請你入席，不僅能省下一天伙食費，還能結識幾位願意給高價外包工的羅馬商賈。",
+      "choices": [
+        {
+          "label": "赴宴並順道接下外包工作",
+          "effects": { "cash_d": 0.90, "stamina": 15, "purity": -30, "honor": -18, "faith": 3 },
+          "outcome_text": "你吃飽喝足又賺到額外工錢，但因與稅吏及外邦人同席，被鄰里視為輕度不潔。"
+        },
+        {
+          "label": "公開拒絕以維持敬虔名聲",
+          "effects": { "cash_d": -0.45, "stamina": 0, "purity": 0, "honor": 10, "faith": 0 },
+          "outcome_text": "會堂長老對你的節操表示讚許，但你當晚還是得自己掏錢買餅。"
+        }
+      ]
+    },
+    {
+      "id": "evt_08_hemorrhage_crowd",
+      "title": "擁擠人群中的觸碰",
+      "scripture_ref": "馬可福音 5:25-34",
+      "trigger": { "professions": ["all"], "min_day": 5 },
+      "description": "你在迦百農窄巷叫賣時，大批群眾湧向一位行神蹟的教師。一名患血漏的婦人從你身側擠過並碰到了你的衣角，依律法這會使你直到日落前都不潔。",
+      "choices": [
+        {
+          "label": "不追究她，並花錢去浸禮池潔淨",
+          "effects": { "cash_d": -0.10, "stamina": -5, "purity": 10, "honor": 4, "faith": 10 },
+          "outcome_text": "你沒有當眾羞辱那名婦人，隨後聽聞她竟在觸摸耶穌衣裳後痊癒了。"
+        },
+        {
+          "label": "當眾喝斥她並要求賠償損失",
+          "effects": { "cash_d": 0.15, "stamina": 0, "purity": -25, "honor": 2, "faith": -10 },
+          "outcome_text": "你索討了一點補償，但直到日落前仍被視為輕度不潔，錯失午後生意。"
+        }
+      ]
+    },
+    {
+      "id": "evt_09_widow_mites",
+      "title": "聖殿銀庫前的兩個小錢",
+      "scripture_ref": "馬可福音 12:41-44",
+      "trigger": { "max_cash_d": 0.50 },
+      "description": "你本週手頭緊到只剩兩個小錢（約 0.03 D），站在聖殿奉獻箱前看著富人倒出大把銀幣，身旁的文士與祭司正看著每位走上前的人。",
+      "choices": [
+        {
+          "label": "投下僅存的兩個小錢作為奉獻",
+          "effects": { "cash_d": -0.03, "stamina": -10, "purity": 0, "honor": 5, "faith": 15 },
+          "outcome_text": "你今晚可能得挨餓，但在場那位拿撒勒教師似乎注視並肯定了你的心意。"
+        },
+        {
+          "label": "默默收起小錢去買半塊大麥餅",
+          "effects": { "cash_d": 0, "stamina": 5, "purity": 0, "honor": -5, "faith": 0 },
+          "outcome_text": "你填飽了肚子，但身旁幾位富人的眼神讓你感到一陣羞恥。"
+        }
+      ]
+    },
+    {
+      "id": "evt_10_five_loaves",
+      "title": "加利利野地的五餅二魚",
+      "scripture_ref": "約翰福音 6:1-14",
+      "trigger": { "professions": ["fisher", "vendor"], "min_day": 4 },
+      "description": "你背著價值 1.20 D 的五個大麥餅和兩條魚準備賣給渡湖旅客，卻遇見數千人在山坡聽道直到黃昏，門徒正詢問誰願意分出食物。",
+      "choices": [
+        {
+          "label": "交出全部餅和魚分給眾人",
+          "effects": { "cash_d": -1.20, "stamina": 10, "purity": 0, "honor": 15, "faith": 20 },
+          "outcome_text": "原本只夠幾人果腹的食物竟讓全場吃飽，你自己也分得一頓飽餐並見證了神蹟。"
+        },
+        {
+          "label": "趁人群散開前高價賣給飢餓的聽眾",
+          "effects": { "cash_d": 1.60, "stamina": -5, "purity": 0, "honor": -10, "faith": -8 },
+          "outcome_text": "你大賺了一筆，但眾人看你的眼神只覺得你像個冷漠的趁火打劫者。"
+        }
+      ]
+    }
+  ]
+}
