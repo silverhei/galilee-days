@@ -3,763 +3,1382 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>加利利歲月 — 像素卡通生活模擬</title>
+  <title>以色列的生活</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap');
     body {
       font-family: 'DotGothic16', 'Silkscreen', monospace;
-      background-color: #7dd3fc;
-      background-image:
-        linear-gradient(180deg, #38bdf8 0%, #bae6fd 55%, #fef08a 55%, #fde047 100%);
-      background-attachment: fixed;
-      color: #1e1b4b;
+      background-color: #efe8da;
+      color: #2f261e;
       image-rendering: pixelated;
     }
-    .font-pixel-en {
-      font-family: 'Silkscreen', 'DotGothic16', monospace;
-    }
+    .font-pixel-en { font-family: 'Silkscreen', 'DotGothic16', monospace; }
     .pixel-box {
-      background-color: #ffffff;
-      border: 4px solid #1e1b4b;
-      box-shadow: 5px 5px 0px #1e1b4b;
-      border-radius: 0px;
+      background-color: #fcfaf5;
+      border: 3px solid #3f3327;
+      box-shadow: 4px 4px 0px #c9bca6;
     }
     .pixel-btn {
-      border: 3px solid #1e1b4b;
-      box-shadow: 4px 4px 0px #1e1b4b;
-      border-radius: 0px;
+      border: 2px solid #3f3327;
+      box-shadow: 3px 3px 0px #3f3327;
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-    .pixel-btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0px #1e1b4b;
-    }
-    .pixel-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #1e1b4b;
-    }
-    .pixel-badge {
-      border: 2px solid #1e1b4b;
-      box-shadow: 2px 2px 0px #1e1b4b;
-    }
-    .pixel-bar-track {
-      height: 10px;
-      background: #e2e8f0;
-      border: 2px solid #1e1b4b;
-    }
+    .pixel-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px #3f3327; }
+    .pixel-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #3f3327; }
+    .pixel-badge { border: 2px solid #3f3327; }
+    .pixel-bar-track { height: 9px; background: #e6decb; border: 2px solid #3f3327; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <div id="app" class="max-w-4xl w-full mx-auto px-4 py-5 flex-1 flex flex-col gap-5">
-    <!-- Header -->
-    <header class="pixel-box bg-[#2563eb] text-white p-4 flex flex-wrap items-center justify-between gap-3">
+  <div id="app" class="max-w-5xl w-full mx-auto px-4 py-5 flex-1 flex flex-col gap-4">
+    <!-- Header (Simple & Rustic Pixel) -->
+    <header class="pixel-box bg-[#4a3b2c] text-[#fcfaf5] p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- Pixel Sun/Cross Icon -->
-        <svg class="w-11 h-11 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="2" y="2" width="12" height="12" fill="#facc15"/>
-          <rect x="1" y="4" width="14" height="8" fill="#facc15"/>
-          <rect x="4" y="1" width="8" height="14" fill="#facc15"/>
-          <rect x="4" y="4" width="8" height="8" fill="#fb923c"/>
-          <rect x="6" y="6" width="4" height="4" fill="#fef08a"/>
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="1" y="1" width="14" height="14" fill="#e6decb"/>
+          <rect x="7" y="3" width="2" height="10" fill="#7c4a21"/>
+          <rect x="4" y="6" width="8" height="2" fill="#7c4a21"/>
         </svg>
         <div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-[#fde047] tracking-wider drop-shadow-[2px_2px_0_#1e1b4b]">
-            加利利歲月 · GALILEE DAYS
+          <h1 class="text-xl sm:text-2xl font-bold text-[#f5e6c8] tracking-wide">
+            以色列的生活
           </h1>
-          <p class="text-xs sm:text-sm text-[#e0f2fe] mt-0.5">主後 30 年 · 第一世紀羅馬猶太地像素生活模擬</p>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <span id="data-source-badge" class="pixel-badge text-xs px-2.5 py-1 bg-[#fde047] text-[#1e1b4b] font-bold">內建資料</span>
-        <button id="btn-reset" class="hidden pixel-btn text-xs px-3 py-1.5 bg-[#f43f5e] text-white font-bold">
-          重新開始
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="btn-compendium" class="pixel-btn text-xs px-3 py-1.5 bg-[#e6decb] text-[#2f261e] font-bold">
+          📖 角色圖鑑 (<span id="comp-progress">0/240</span>)
+        </button>
+        <button id="btn-leave" class="hidden pixel-btn text-xs px-3 py-1.5 bg-[#b91c1c] text-white font-bold">
+          結束本局
         </button>
       </div>
     </header>
 
-    <!-- Start Screen: Profession Selection -->
-    <section id="screen-start" class="flex flex-col gap-5">
-      <div class="pixel-box bg-[#fef9c3] p-5">
-        <h2 class="text-xl font-bold text-[#1e1b4b] mb-2">★ 選擇你的第一世紀出身</h2>
-        <p class="text-sm text-[#334155] leading-relaxed">
-          你不是歷史上的大人物，只是活在羅馬帝國徵稅、聖殿律法與民間彌賽亞傳聞之間的普通以色列人。請在每週六天勞作、安息日守律與禮儀潔淨之間求生！
+    <!-- START SCREEN -->
+    <section id="screen-start" class="flex flex-col gap-4">
+      <div class="pixel-box bg-[#f7f2e7] p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-[#2f261e]">走進第一世紀，活出一個人的真實一生</h2>
+          <span class="pixel-badge px-2.5 py-1 bg-[#e4dccb] text-[#2f261e] text-xs font-bold">240 角色 · 隨機壽命與年代</span>
+        </div>
+        <p class="text-sm text-[#57493a] leading-relaxed">
+          每個人出生的年份（主前 12 年至主後 15 年）與壽命都不同：有人十幾歲就遇見拿撒勒人耶穌，有人年過半百才聽聞復活的消息，也有人經歷病痛、醫治抉擇、生離死別與時代戰火。你選擇的<strong>日常生活重心</strong>會逐年累積並改寫命運；無論最終是否跟隨主，人生都會一路走到終老。
         </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button id="btn-random-start" class="pixel-btn px-5 py-2.5 bg-[#b45309] text-white text-sm font-bold">
+            🎲 隨機抽取一位新約角色出發
+          </button>
+          <button id="btn-open-compendium-start" class="pixel-btn px-4 py-2.5 bg-[#e6decb] text-[#2f261e] text-sm font-bold">
+            📖 瀏覽 240 角色圖鑑並挑選
+          </button>
+        </div>
       </div>
 
-      <div id="profession-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="pixel-box p-4">
+          <div class="pixel-badge inline-block px-2 py-0.5 bg-[#e6decb] text-[#2f261e] text-xs font-bold mb-2">歲歲皆有紀錄</div>
+          <h3 class="font-bold text-sm text-[#2f261e]">從 0 歲到終老的見證錄</h3>
+          <p class="text-xs text-[#57493a] mt-1 leading-relaxed">每一個歲數都會留下生活紀錄與支線變化，不同出生年份讓你與聖經事件在不同年紀相遇。</p>
+        </div>
+        <div class="pixel-box p-4">
+          <div class="pixel-badge inline-block px-2 py-0.5 bg-[#e6decb] text-[#2f261e] text-xs font-bold mb-2">生活、病痛與神蹟</div>
+          <h3 class="font-bold text-sm text-[#2f261e]">看醫生、求神或硬撐？</h3>
+          <p class="text-xs text-[#57493a] mt-1 leading-relaxed">面對高燒、血漏、眼疾與親人病危，你會傾家蕩產找希臘醫生，還是去畢士大池或尋找耶穌？</p>
+        </div>
+        <div class="pixel-box p-4">
+          <div class="pixel-badge inline-block px-2 py-0.5 bg-[#e6decb] text-[#2f261e] text-xs font-bold mb-2">重心累積影響</div>
+          <h3 class="font-bold text-sm text-[#2f261e]">日常選擇塑造後半生</h3>
+          <p class="text-xs text-[#57493a] mt-1 leading-relaxed">長期專注謀生、讀經、休養或家庭，將解鎖專屬事件，並左右你面對終極呼召時的底氣。</p>
+        </div>
+      </div>
     </section>
 
-    <!-- Main Game Screen -->
-    <main id="screen-game" class="hidden flex-col gap-5">
-      <!-- Time & Festival Banner -->
-      <div class="pixel-box bg-[#a7f3d0] p-4 flex flex-wrap items-center justify-between gap-3">
+    <!-- MAIN GAME SCREEN -->
+    <main id="screen-game" class="hidden flex-col gap-4">
+      <!-- Top Control Bar -->
+      <div class="pixel-box bg-[#3f3327] text-[#fcfaf5] p-3 flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btn-pause" class="pixel-btn px-3 py-1 bg-[#e6decb] text-[#2f261e] text-xs font-bold">❚❚ 暫停</button>
+            <button data-speed="1" class="speed-btn pixel-btn px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold">1×</button>
+            <button data-speed="2" class="speed-btn pixel-btn px-2.5 py-1 bg-[#d97706] text-white text-xs font-bold">2×</button>
+            <button data-speed="4" class="speed-btn pixel-btn px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold">4×</button>
+            <button data-speed="8" class="speed-btn pixel-btn px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold">8×</button>
+            <button id="btn-next-step" class="pixel-btn px-3 py-1 bg-[#65a30d] text-white text-xs font-bold">推進一年 »</button>
+          </div>
+          <div id="calling-status-pill" class="pixel-badge px-2.5 py-1 bg-[#f7f2e7] text-[#2f261e] text-xs font-bold">
+            人生旅途中
+          </div>
+        </div>
+        <div class="w-full h-2 bg-[#2a2118] border border-[#8c7a65] overflow-hidden">
+          <div id="year-progress-bar" class="h-full bg-[#a3e635] transition-none" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Character Identity Banner -->
+      <div class="pixel-box bg-[#f4eee1] p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div id="day-badge" class="pixel-badge px-3 py-1.5 bg-[#ec4899] text-white text-sm font-bold">
-            第 1 週 · 週日
-          </div>
+          <div id="hud-avatar" class="shrink-0"></div>
           <div>
-            <div id="role-title" class="text-base font-bold text-[#1e1b4b]">加利利漁夫</div>
-            <div id="festival-countdown" class="text-xs text-[#065f46] font-bold">距離「逾越節」還有 14 天（需備旅費與聖殿稅 4.50 D）</div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="hud-code" class="pixel-badge px-2 py-0.5 bg-[#3f3327] text-[#f5e6c8] text-xs font-pixel-en font-bold">#001</span>
+              <span id="hud-title" class="text-lg font-bold text-[#2f261e]">角色名稱</span>
+              <span id="hud-age" class="pixel-badge px-2.5 py-0.5 bg-[#b45309] text-white text-sm font-bold">0 歲</span>
+              <span id="hud-year" class="pixel-badge px-2 py-0.5 bg-[#fcfaf5] text-[#57493a] text-xs font-bold">主後 1 年</span>
+            </div>
+            <div id="hud-meta" class="text-xs text-[#57493a] font-bold mt-1">地域 · 階層 · 身世</div>
+            <div id="hud-branches" class="flex flex-wrap gap-1.5 mt-1.5"></div>
           </div>
         </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span class="pixel-badge px-2.5 py-1 bg-[#fde047] text-[#1e1b4b] font-bold" id="week-gross-badge">本週已賺 0.00 D</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="pixel-badge px-3 py-1 bg-[#fcfaf5] text-[#2f261e] text-sm font-bold font-pixel-en">
+            第納爾：<span id="hud-cash">1.50 D</span>
+          </div>
+          <div id="hud-purity-pill" class="pixel-badge px-2.5 py-1 bg-[#e6decb] text-[#2f261e] text-xs font-bold">
+            潔淨 (Tahor)
+          </div>
+          <div id="hud-illness-pill" class="hidden pixel-badge px-2.5 py-1 bg-[#fee2e2] text-[#991b1b] text-xs font-bold">
+            患病中
+          </div>
         </div>
       </div>
 
-      <!-- Core Stats Grid -->
+      <!-- 4 Stats -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="pixel-box bg-[#fef08a] p-3.5">
-          <div class="text-xs text-[#854d0e] font-bold">● 現金（第納爾）</div>
-          <div id="stat-cash" class="font-pixel-en text-xl font-bold text-[#1e1b4b] mt-1 tabular-nums">1.50 D</div>
-          <div class="text-[11px] text-[#713f12] mt-1">1 D ≈ 一日工資</div>
+        <div class="pixel-box p-3">
+          <div class="flex justify-between text-xs font-bold text-[#3f6212]"><span>♥ 體力健康</span><span id="val-health" class="font-pixel-en">80</span></div>
+          <div class="pixel-bar-track mt-1.5"><div id="bar-health" class="h-full bg-[#65a30d]" style="width:80%"></div></div>
         </div>
-
-        <div class="pixel-box bg-[#bbf7d0] p-3.5">
-          <div class="text-xs text-[#166534] font-bold">♥ 體力與健康</div>
-          <div id="stat-stamina" class="font-pixel-en text-xl font-bold text-[#1e1b4b] mt-1 tabular-nums">100 / 100</div>
-          <div class="pixel-bar-track mt-1.5"><div id="bar-stamina" class="h-full bg-[#22c55e]" style="width: 100%;"></div></div>
-          <div id="stat-stamina-eff" class="text-[11px] text-[#14532d] font-bold mt-1">效率 100%</div>
+        <div class="pixel-box p-3">
+          <div class="flex justify-between text-xs font-bold text-[#334155]"><span>⚓ 世俗權財</span><span id="val-world" class="font-pixel-en">50</span></div>
+          <div class="pixel-bar-track mt-1.5"><div id="bar-world" class="h-full bg-[#475569]" style="width:50%"></div></div>
         </div>
-
-        <div class="pixel-box bg-[#bae6fd] p-3.5">
-          <div class="text-xs text-[#075985] font-bold">◆ 禮儀潔淨度</div>
-          <div id="stat-purity" class="font-pixel-en text-xl font-bold text-[#1e1b4b] mt-1 tabular-nums">100 / 100</div>
-          <div class="pixel-bar-track mt-1.5"><div id="bar-purity" class="h-full bg-[#0284c7]" style="width: 100%;"></div></div>
-          <div id="stat-purity-badge" class="text-[11px] text-[#0c4a6e] font-bold mt-1">潔淨 (Tahor)</div>
+        <div class="pixel-box p-3">
+          <div class="flex justify-between text-xs font-bold text-[#92400e]"><span>✝ 屬靈信心</span><span id="val-faith" class="font-pixel-en">20</span></div>
+          <div class="pixel-bar-track mt-1.5"><div id="bar-faith" class="h-full bg-[#d97706]" style="width:20%"></div></div>
         </div>
-
-        <div class="pixel-box bg-[#fbcfe8] p-3.5">
-          <div class="text-xs text-[#9d174d] font-bold">★ 社群榮譽 / 靈性</div>
-          <div class="flex items-baseline gap-2 mt-1">
-            <span id="stat-honor" class="font-pixel-en text-xl font-bold text-[#1e1b4b] tabular-nums">+10</span>
-            <span class="text-xs text-[#831843]">/</span>
-            <span id="stat-faith" class="text-sm font-bold text-[#be185d] tabular-nums">靈性 0</span>
-          </div>
-          <div id="stat-honor-desc" class="text-[11px] text-[#831843] mt-1">鄰里評價良好</div>
+        <div class="pixel-box p-3">
+          <div class="flex justify-between text-xs font-bold text-[#6b21a8]"><span>★ 社群榮譽</span><span id="val-honor" class="font-pixel-en">50</span></div>
+          <div class="pixel-bar-track mt-1.5"><div id="bar-honor" class="h-full bg-[#7e22ce]" style="width:50%"></div></div>
         </div>
       </div>
 
-      <!-- Main Interaction Stage -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <!-- Stage + Chronicle -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 flex flex-col gap-4">
-          <!-- Daily Action Card -->
-          <div id="panel-action" class="pixel-box bg-white p-5 flex flex-col gap-4">
-            <div>
-              <h2 id="action-heading" class="text-lg font-bold text-[#1e1b4b]">▶ 今日行程安排</h2>
-              <p id="action-sub" class="text-sm text-[#475569] mt-1">選擇你今天的生計與生活決定。</p>
+          <!-- Strengthened Daily Focus Bar -->
+          <div id="focus-panel" class="pixel-box bg-[#fcfaf5] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="text-sm font-bold text-[#2f261e]">▶ 日常生活重心（累積影響往後人生）</div>
+              <div id="focus-effect-desc" class="text-xs text-[#6b5b47] font-bold">目前：努力謀生（每年賺錢、世俗+、健康略減）</div>
             </div>
-
-            <!-- Half Ration Toggle -->
-            <label id="ration-toggle-wrap" class="flex items-center justify-between gap-3 p-3 bg-[#fef3c7] border-2 border-[#1e1b4b] cursor-pointer">
-              <div>
-                <div class="text-sm font-bold text-[#1e1b4b]">減半進食以節省開銷</div>
-                <div class="text-xs text-[#78350f]">今日口糧從 0.45 D 降至 0.25 D，但額外消耗 15 點體力</div>
-              </div>
-              <input id="chk-half-ration" type="checkbox" class="w-5 h-5 accent-[#f97316]">
-            </label>
-
-            <div id="action-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            <div id="focus-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           </div>
 
-          <!-- Gospel Event Card -->
-          <div id="panel-event" class="hidden pixel-box bg-[#fef9c3] p-5 flex-col gap-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="pixel-badge text-xs font-bold px-2.5 py-1 bg-[#f97316] text-white">★ 福音書時代遭遇</span>
-              <span id="event-ref" class="pixel-badge text-xs font-bold px-2.5 py-1 bg-white text-[#1e1b4b]">路加福音 5:1-11</span>
+          <!-- Event / Encounter / Final Calling Card -->
+          <div id="panel-event" class="hidden pixel-box bg-[#f9f4e8] p-5 flex-col gap-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="evt-badge" class="pixel-badge px-2.5 py-1 bg-[#b45309] text-white text-xs font-bold">重大事件</span>
+              <span id="evt-ref" class="pixel-badge px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold">出處</span>
             </div>
-            <div>
-              <h3 id="event-title" class="text-xl font-bold text-[#1e1b4b]">事件標題</h3>
-              <p id="event-desc" class="text-sm text-[#334155] leading-relaxed mt-2">事件描述</p>
-            </div>
-            <div id="event-choices" class="flex flex-col gap-3 mt-1"></div>
+            <h3 id="evt-title" class="text-xl font-bold text-[#2f261e]">標題</h3>
+            <p id="evt-desc" class="text-sm text-[#4a3d2f] leading-relaxed"></p>
+            <div id="evt-choices" class="flex flex-col gap-2.5 mt-1"></div>
           </div>
 
-          <!-- Weekly Settlement Card -->
-          <div id="panel-tax" class="hidden pixel-box bg-[#fee2e2] p-5 flex-col gap-4">
-            <div>
-              <span class="pixel-badge text-xs font-bold px-2.5 py-1 bg-[#ef4444] text-white">! 每週安息日後結算</span>
-              <h3 class="text-xl font-bold text-[#1e1b4b] mt-2">羅馬與聖殿雙重稅負結算</h3>
-              <p class="text-sm text-[#475569] mt-1">本週 7 天結束，羅馬稅吏與會堂長老前來核算本週稅款。</p>
+          <!-- Ending Card -->
+          <div id="panel-ending" class="hidden pixel-box p-6 flex-col gap-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span id="end-badge" class="pixel-badge px-3 py-1 text-xs font-bold">人生終章</span>
+              <span id="end-code" class="pixel-badge px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold font-pixel-en">圖鑑已登錄</span>
             </div>
-            <div id="tax-breakdown" class="bg-white border-2 border-[#1e1b4b] p-4 text-sm space-y-2"></div>
-            <div class="flex flex-col sm:flex-row gap-3">
-              <button id="btn-pay-full-tithe" class="pixel-btn flex-1 py-2.5 px-4 bg-[#22c55e] text-[#1e1b4b] text-sm font-bold">
-                足額繳納羅馬稅與什一奉獻 (榮譽 +3)
-              </button>
-              <button id="btn-skip-tithe" class="pixel-btn flex-1 py-2.5 px-4 bg-[#fde047] text-[#1e1b4b] text-sm font-bold">
-                僅繳羅馬稅，免除什一奉獻 (榮譽 -6)
-              </button>
+            <h3 id="end-title" class="text-2xl font-bold text-[#2f261e]">結局標題</h3>
+            <p id="end-desc" class="text-sm text-[#4a3d2f] leading-relaxed"></p>
+            <div id="end-stats" class="bg-[#f4eee1] border-2 border-[#3f3327] p-3 text-xs space-y-1"></div>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button id="btn-play-another" class="pixel-btn px-4 py-2 bg-[#b45309] text-white text-sm font-bold">🎲 抽取下一個角色</button>
+              <button id="btn-view-comp-end" class="pixel-btn px-4 py-2 bg-[#e6decb] text-[#2f261e] text-sm font-bold">📖 查看 240 角色圖鑑</button>
             </div>
-          </div>
-
-          <!-- Game Over Card -->
-          <div id="panel-gameover" class="hidden pixel-box bg-[#fecaca] p-6 text-center flex-col items-center gap-3">
-            <h3 id="gameover-title" class="text-2xl font-bold text-[#991b1b]">無力維持生計</h3>
-            <p id="gameover-desc" class="text-sm text-[#1e1b4b] max-w-md leading-relaxed"></p>
-            <button id="btn-restart-final" class="pixel-btn mt-2 px-5 py-2.5 bg-[#3b82f6] text-white text-sm font-bold">
-              重新開始新的人生
-            </button>
           </div>
         </div>
 
-        <!-- Right Column: Chronicle Log -->
-        <aside class="pixel-box bg-[#f8fafc] p-4 flex flex-col gap-3 max-h-[470px]">
-          <div class="flex items-center justify-between border-b-2 border-[#1e1b4b] pb-2">
-            <h3 class="text-sm font-bold text-[#1e1b4b]">■ 生活紀事錄</h3>
-            <span class="text-xs font-bold text-[#2563eb]">LOG</span>
+        <!-- Chronicle (Every single age logged!) -->
+        <aside class="pixel-box bg-[#fcfaf5] p-4 flex flex-col gap-3 max-h-[560px]">
+          <div class="flex items-center justify-between border-b-2 border-[#3f3327] pb-2">
+            <h3 class="text-sm font-bold text-[#2f261e]">■ 生命見證與支線紀錄</h3>
+            <span class="text-xs font-bold text-[#7c4a21]">逐年紀實</span>
           </div>
-          <div id="log-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1 text-xs leading-relaxed"></div>
+          <div id="log-list" class="flex-1 overflow-y-auto space-y-2 pr-1 text-xs leading-relaxed"></div>
         </aside>
       </div>
     </main>
+
+    <!-- 240 CHARACTER COMPENDIUM SCREEN -->
+    <section id="screen-compendium" class="hidden flex-col gap-4">
+      <div class="pixel-box bg-[#f4eee1] p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-[#2f261e]">📖 新約時代 240 角色圖鑑</h2>
+          <p class="text-xs text-[#57493a] mt-1">8 大地域 × 10 種職業階層 × 3 種身世背景（點擊任一角色可直接開始該身分）</p>
+        </div>
+        <button id="btn-close-comp" class="pixel-btn px-3 py-1.5 bg-[#e6decb] text-[#2f261e] text-xs font-bold">返回</button>
+      </div>
+
+      <div class="pixel-box bg-[#fcfaf5] p-3 flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-[#2f261e]">篩選地域：</span>
+        <select id="filter-region" class="border-2 border-[#3f3327] bg-[#f7f2e7] text-xs font-bold p-1.5">
+          <option value="all">全部 8 大地域 (240 角色)</option>
+        </select>
+        <span class="text-xs font-bold text-[#2f261e] ml-2">篩選狀態：</span>
+        <select id="filter-status" class="border-2 border-[#3f3327] bg-[#f7f2e7] text-xs font-bold p-1.5">
+          <option value="all">全部顯示</option>
+          <option value="followed">★ 曾跟隨主</option>
+          <option value="secret">◆ 暗中門徒</option>
+          <option value="declined">○ 留在世俗</option>
+          <option value="unseen">？ 尚未體驗</option>
+        </select>
+      </div>
+
+      <div id="compendium-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
   </div>
 
   <script>
-    const PIXEL_AVATARS = {
-      fisher: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#38bdf8"/><rect x="4" y="6" width="8" height="4" fill="#fde047"/><rect x="3" y="7" width="2" height="2" fill="#f97316"/><rect x="11" y="6" width="2" height="4" fill="#f97316"/><rect x="5" y="7" width="1" height="1" fill="#1e1b4b"/></svg>`,
-      carpenter: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fed7aa"/><rect x="3" y="4" width="10" height="3" fill="#94a3b8"/><rect x="7" y="7" width="2" height="6" fill="#b45309"/><rect x="4" y="4" width="8" height="1" fill="#e2e8f0"/></svg>`,
-      vendor: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#e9d5ff"/><rect x="5" y="4" width="6" height="2" fill="#f97316"/><rect x="4" y="6" width="8" height="6" fill="#ea580c"/><rect x="5" y="8" width="6" height="2" fill="#fde047"/></svg>`,
-      tax_collector: `<svg class="w-10 h-10 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#fef08a"/><rect x="4" y="5" width="8" height="8" fill="#f59e0b"/><rect x="6" y="3" width="4" height="2" fill="#b45309"/><rect x="7" y="7" width="2" height="4" fill="#fef9c3"/></svg>`
-    };
+    const REGIONS = [
+      { id: "capernaum", name: "加利利·迦百農", color: "#93c5fd", encounterTitle: "加利利海邊的呼召", encounterRef: "馬太福音 4:18-22",
+        encounterDesc: "清晨的迦百農海邊，拿撒勒人耶穌走過你的身邊，向勞碌的眾人宣講天國近了，並呼召人得人如得魚。" },
+      { id: "nazareth", name: "加利利·拿撒勒", color: "#fdba74", encounterTitle: "故鄉會堂的以賽亞書卷", encounterRef: "路加福音 4:16-30",
+        encounterDesc: "安息日在拿撒勒會堂裡，那位曾和你同鄉長大的木匠站起來唸以賽亞書：「主的靈在我身上…」全場一片寂靜又躁動。" },
+      { id: "jerusalem", name: "猶太地·耶路撒冷", color: "#fde68a", encounterTitle: "聖殿外院的潔淨與辯論", encounterRef: "約翰福音 2:13-22",
+        encounterDesc: "逾越節人聲鼎沸的聖殿院內，你親眼看見耶穌推翻兌換銀錢的桌子，又醫治瞎子與瘸子，祭司長們氣得發抖。" },
+      { id: "bethany", name: "猶太地·伯大尼", color: "#bef264", encounterTitle: "拉撒路墳墓前的神蹟", encounterRef: "約翰福音 11:1-44",
+        encounterDesc: "在伯大尼村，死去四天的拉撒路竟然在耶穌一聲呼喊後從墳墓裡走出來，全村震驚！" },
+      { id: "jericho", name: "約旦河谷·耶利哥", color: "#f9a8d4", encounterTitle: "桑樹與路旁的呼喚", encounterRef: "路加福音 18:35-19:10",
+        encounterDesc: "耶利哥的大道擠滿朝聖者，耶穌停下腳步，醫好路旁瞎眼討飯的，又抬頭呼喚樹上的稅吏長。" },
+      { id: "sychar", name: "撒馬利亞·敘加", color: "#c4b5fd", encounterTitle: "雅各井旁的活水對話", encounterRef: "約翰福音 4:1-42",
+        encounterDesc: "正午烈日下，一位猶太教師竟然主動向受鄙視的撒馬利亞人要水喝，並談論那湧到永生的活水。" },
+      { id: "caesarea", name: "海岸·該撒利亞", color: "#fca5a5", encounterTitle: "百夫長與外邦人的信心", encounterRef: "馬太福音 8:5-13",
+        encounterDesc: "在羅馬駐軍雲集的港口城市，你聽聞這位猶太彌賽亞連羅馬軍官的僕人也一句話醫好了，打破了猶太與外邦的隔閡。" },
+      { id: "decapolis", name: "低加波利·格拉森", color: "#99f6e4", encounterTitle: "格拉森山坡的得釋放者", encounterRef: "馬可福音 5:1-20",
+        encounterDesc: "在約旦河東岸的外邦城鎮，那位曾被群鬼附身、住在墳塋裡的人竟然穿上衣服坐在耶穌腳前，安靜如常人。" }
+    ];
 
-    const PROF_COLORS = {
-      fisher: "bg-[#e0f2fe]",
-      carpenter: "bg-[#ffedd5]",
-      vendor: "bg-[#f3e8ff]",
-      tax_collector: "bg-[#fef9c3]"
-    };
+    const ARCHETYPES = [
+      { id: "fisher", name: "漁夫", wage: 1.0, world: 45, faith: 25, honor: 55, shirt: "#2563eb" },
+      { id: "carpenter", name: "木匠", wage: 1.3, world: 50, faith: 25, honor: 60, shirt: "#92400e" },
+      { id: "tax", name: "稅吏", wage: 2.3, world: 80, faith: 10, honor: 15, shirt: "#a16207" },
+      { id: "shepherd", name: "牧羊人", wage: 0.85, world: 30, faith: 35, honor: 40, shirt: "#3f6212" },
+      { id: "scribe", name: "法利賽文士", wage: 1.4, world: 65, faith: 45, honor: 85, shirt: "#3730a3" },
+      { id: "priest_kin", name: "祭司家族", wage: 1.8, world: 78, faith: 35, honor: 88, shirt: "#6b21a8" },
+      { id: "zealot", name: "奮銳黨青年", wage: 1.0, world: 55, faith: 30, honor: 50, shirt: "#991b1b" },
+      { id: "merchant", name: "市集商販", wage: 1.5, world: 72, faith: 18, honor: 55, shirt: "#c2410c" },
+      { id: "servant", name: "羅馬家僕", wage: 1.1, world: 60, faith: 15, honor: 30, shirt: "#475569" },
+      { id: "sick", name: "貧病邊緣人", wage: 0.4, world: 20, faith: 40, honor: 18, shirt: "#57534e" }
+    ];
 
-    const FALLBACK_DATA = {
-      professions: [
-        { id: "fisher", name: "加利利漁夫", base_wage_d: 1.0, stamina_cost_per_day: 28, roman_tax_rate: 0.20, purity_immune: false, starting_cash_d: 1.50, starting_honor: 10 },
-        { id: "carpenter", name: "拿撒勒木匠", base_wage_d: 1.4, stamina_cost_per_day: 25, roman_tax_rate: 0.20, purity_immune: false, starting_cash_d: 2.20, starting_honor: 15 },
-        { id: "vendor", name: "耶路撒冷小販", base_wage_d: 1.2, stamina_cost_per_day: 22, roman_tax_rate: 0.22, purity_immune: false, starting_cash_d: 2.00, starting_honor: 5 },
-        { id: "tax_collector", name: "關卡稅吏", base_wage_d: 2.4, stamina_cost_per_day: 18, roman_tax_rate: 0.10, purity_immune: true, starting_cash_d: 6.00, starting_honor: -35 }
-      ],
-      festivals: [
-        { id: "passover", name: "逾越節", pilgrimage_cost_d: 2.50, temple_tax_due_d: 2.00, honor_if_attended: 20, honor_if_missed: -15 },
-        { id: "pentecost", name: "五旬節", pilgrimage_cost_d: 1.50, temple_tax_due_d: 0.00, honor_if_attended: 12, honor_if_missed: -8 },
-        { id: "tabernacles", name: "住棚節", pilgrimage_cost_d: 2.20, temple_tax_due_d: 0.00, honor_if_attended: 18, honor_if_missed: -12 }
-      ],
-      gospel_events: [
-        {
-          id: "evt_01_capernaum_nets", title: "迦百農清晨的借船請求", scripture_ref: "路加福音 5:1-11",
-          trigger: { professions: ["fisher", "vendor"], min_day: 1 },
-          description: "你整夜勞作卻一無所獲，正拖著疲憊的身軀洗網。一位名叫耶穌的拿撒勒教師被群眾擠到岸邊，想借你的小船離岸講道。",
-          choices: [
-            { label: "借出小船並聽完講道", effects: { cash_d: 1.20, stamina: -10, purity: 0, honor: 8, faith: 12 }, outcome_text: "講道結束後你依言再次下網，意外滿載而歸，還了當日口糧債。" },
-            { label: "婉拒並趕去早市修補漁具", effects: { cash_d: 0.30, stamina: -5, purity: 0, honor: 0, faith: 0 }, outcome_text: "你保住了早市修網的時間，只勉強賺回一點零錢。" }
-          ]
-        },
-        {
-          id: "evt_02_roman_mile", title: "羅馬兵丁強徵一里路", scripture_ref: "馬太福音 5:41",
-          trigger: { professions: ["fisher", "carpenter", "vendor"], min_day: 2 },
-          description: "你正趕往市集賣貨，一名羅馬駐軍攔下你，命令你放下生計幫他背負重裝備走一里路。",
-          choices: [
-            { label: "默默背完一里路，再主動多走一里", effects: { cash_d: -0.50, stamina: -20, purity: 0, honor: 5, faith: 10 }, outcome_text: "雖然損失半天工錢，但兵丁對你的鎮定感到錯愕，沒有再刁難你。" },
-            { label: "只勉強走完規定的一里路", effects: { cash_d: -0.40, stamina: -12, purity: 0, honor: -2, faith: 0 }, outcome_text: "你保住了一點體力，但一路被兵丁喝斥催促，鄰里看見只覺屈辱。" }
-          ]
-        },
-        {
-          id: "evt_03_leper_road", title: "城外小路的麻瘋病人", scripture_ref: "馬可福音 1:40-45",
-          trigger: { professions: ["all"], min_day: 3 },
-          description: "你在城外遇見一名依律法被隔離的麻瘋病人，他遠遠跪下哀求你分給他半塊大麥餅與清水。",
-          choices: [
-            { label: "走近把餅與水遞給他", effects: { cash_d: -0.25, stamina: -5, purity: -65, honor: -10, faith: 15 }, outcome_text: "你救助了他，但因近距離接觸不潔之人而陷入重度不潔，短期內無法進市集。" },
-            { label: "隔遠丟下零錢後迅速繞道", effects: { cash_d: -0.10, stamina: 0, purity: 0, honor: 2, faith: -5 }, outcome_text: "你嚴格守住了禮儀潔淨，能繼續當天的工作，但心頭總有些沉重。" }
-          ]
-        },
-        {
-          id: "evt_04_sabbath_grain", title: "安息日田間的飢餓", scripture_ref: "馬可福音 2:23-28",
-          trigger: { is_sabbath: true },
-          description: "安息日午後你飢腸轆轆地經過麥田。路旁有成熟麥穗，但遠處站著幾位正在觀察的法利賽人。",
-          choices: [
-            { label: "掐幾把麥穗搓著充飢", effects: { cash_d: 0, stamina: 15, purity: -25, honor: -12, faith: 4 }, outcome_text: "你恢復了體力，卻被法利賽人記上一筆「安息日收割」的違規名聲。" },
-            { label: "忍飢挨餓直到日落", effects: { cash_d: 0, stamina: -18, purity: 0, honor: 8, faith: 0 }, outcome_text: "你贏得了敬虔的口碑，但體力大幅下滑，隔天工作恐受影響。" }
-          ]
-        },
-        {
-          id: "evt_05_jericho_road", title: "耶利哥下坡路的倒臥旅人", scripture_ref: "路加福音 10:25-37",
-          trigger: { professions: ["all"], min_day: 4 },
-          description: "山路上躺著一名被強盜打傷的旅人。若他已經斷氣，觸碰死屍將讓你陷入七天重度不潔。",
-          choices: [
-            { label: "冒著不潔風險上前包紮並送醫", effects: { cash_d: -0.60, stamina: -15, purity: -40, honor: 10, faith: 18 }, outcome_text: "旅人還有氣息！你花錢託客店照料他，雖因血污陷入輕度不潔，卻救回一條命。" },
-            { label: "從路對面快步走過", effects: { cash_d: 0, stamina: 0, purity: 0, honor: 0, faith: -12 }, outcome_text: "你保住了潔淨與行程，但那道身影久久留在腦海裡。" }
-          ]
-        },
-        {
-          id: "evt_06_temple_moneychanger", title: "聖殿外院的兌換銀錢風波", scripture_ref: "約翰福音 2:13-17",
-          trigger: { professions: ["all"], min_day: 5 },
-          description: "你拿著羅馬銀幣去聖殿換推羅銀幣繳稅，兌換商硬要多收高額手續費。此時外院突然傳來推翻桌子的巨大聲響。",
-          choices: [
-            { label: "趁混亂暫緩兌換，留下觀察發生什麼事", effects: { cash_d: 0, stamina: -5, purity: 0, honor: -3, faith: 12 }, outcome_text: "你親眼目睹拿撒勒人斥責聖殿成為買賣之地，祭司階級對圍觀者極為不滿。" },
-            { label: "趕緊付清手續費完成繳稅離場", effects: { cash_d: -0.50, stamina: 0, purity: 5, honor: 6, faith: -2 }, outcome_text: "你破了財，但順利在衝突擴大前完成了義務。" }
-          ]
-        },
-        {
-          id: "evt_07_tax_banquet", title: "稅吏家的罪人宴席", scripture_ref: "路加福音 5:27-32",
-          trigger: { professions: ["fisher", "carpenter", "vendor"], min_day: 3 },
-          description: "城裡的稅吏擺設豐盛筵席並邀請你入席，不僅能省下伙食費，還能結識願意給高價外包工的羅馬商賈。",
-          choices: [
-            { label: "赴宴並順道接下外包工作", effects: { cash_d: 0.90, stamina: 15, purity: -30, honor: -18, faith: 3 }, outcome_text: "你吃飽喝足又賺到額外工錢，但因與稅吏同席，被鄰里視為輕度不潔。" },
-            { label: "公開拒絕以維持敬虔名聲", effects: { cash_d: -0.45, stamina: 0, purity: 0, honor: 10, faith: 0 }, outcome_text: "會堂長老對你的節操表示讚許，但你當晚還是得自己掏錢買餅。" }
-          ]
-        },
-        {
-          id: "evt_08_hemorrhage_crowd", title: "擁擠人群中的觸碰", scripture_ref: "馬可福音 5:25-34",
-          trigger: { professions: ["all"], min_day: 2 },
-          description: "窄巷裡大批群眾湧向一位行神蹟的教師。一名患血漏的婦人從你身側擠過並碰到了你的衣角，依律法這會使你直到日落前都不潔。",
-          choices: [
-            { label: "不追究她，並花錢去浸禮池潔淨", effects: { cash_d: -0.10, stamina: -5, purity: 10, honor: 4, faith: 10 }, outcome_text: "你沒有當眾羞辱那名婦人，隨後聽聞她竟在觸摸耶穌衣裳後痊癒了。" },
-            { label: "當眾喝斥她並要求賠償損失", effects: { cash_d: 0.15, stamina: 0, purity: -25, honor: 2, faith: -10 }, outcome_text: "你索討了一點補償，但直到日落前仍被視為輕度不潔。" }
-          ]
-        },
-        {
-          id: "evt_09_widow_mites", title: "聖殿銀庫前的兩個小錢", scripture_ref: "馬可福音 12:41-44",
-          trigger: { max_cash_d: 1.50 },
-          description: "你手頭緊到只剩零星銅錢，站在聖殿奉獻箱前看著富人倒出大把銀幣，身旁的文士與祭司正看著每位走上前的人。",
-          choices: [
-            { label: "投下兩個小錢（0.03 D）作為奉獻", effects: { cash_d: -0.03, stamina: -10, purity: 0, honor: 5, faith: 15 }, outcome_text: "你今晚可能得挨餓，但在場那位拿撒勒教師似乎注視並肯定了你的心意。" },
-            { label: "默默收起小錢去買半塊大麥餅", effects: { cash_d: 0, stamina: 5, purity: 0, honor: -5, faith: 0 }, outcome_text: "你填飽了肚子，但身旁幾位富人的眼神讓你感到一陣羞恥。" }
-          ]
-        },
-        {
-          id: "evt_10_five_loaves", title: "加利利野地的五餅二魚", scripture_ref: "約翰福音 6:1-14",
-          trigger: { professions: ["fisher", "vendor"], min_day: 4 },
-          description: "你背著價值 1.20 D 的五個大麥餅和兩條魚準備賣給渡湖旅客，卻遇見數千人在山坡聽道直到黃昏，門徒正詢問誰願意分出食物。",
-          choices: [
-            { label: "交出全部餅和魚分給眾人", effects: { cash_d: -1.20, stamina: 10, purity: 0, honor: 15, faith: 20 }, outcome_text: "原本只夠幾人果腹的食物竟讓全場吃飽，你自己也分得一頓飽餐並見證了神蹟。" },
-            { label: "趁人群散開前高價賣給飢餓的聽眾", effects: { cash_d: 1.60, stamina: -5, purity: 0, honor: -10, faith: -8 }, outcome_text: "你大賺了一筆，但眾人看你的眼神只覺得你像個冷漠的趁火打劫者。" }
-          ]
+    const BACKGROUNDS = [
+      { id: "pious", name: "敬虔守律之家", cashMod: 0.0, faithMod: 15, worldMod: -10, honorMod: 10 },
+      { id: "debt", name: "負債重稅之家", cashMod: -0.8, faithMod: 5, worldMod: 12, honorMod: -8 },
+      { id: "wealthy", name: "殷實望族之家", cashMod: 2.5, faithMod: -8, worldMod: 20, honorMod: 12 }
+    ];
+
+    const CHARACTERS = [];
+    let charIdx = 1;
+    for (const reg of REGIONS) {
+      for (const arch of ARCHETYPES) {
+        for (const bg of BACKGROUNDS) {
+          const code = `#${String(charIdx).padStart(3, "0")}`;
+          CHARACTERS.push({
+            id: `${reg.id}_${arch.id}_${bg.id}`,
+            code,
+            title: `${reg.name.split("·")[1]}${arch.name}`,
+            sub: `${reg.name} · ${bg.name}`,
+            region: reg,
+            arch,
+            bg,
+            startCash: Math.max(0.2, 1.5 + bg.cashMod + (arch.wage - 1) * 1.2),
+            startHealth: arch.id === "sick" ? 55 : 85,
+            startWorld: clamp(arch.world + bg.worldMod, 10, 95),
+            startFaith: clamp(arch.faith + bg.faithMod, 5, 90),
+            startHonor: clamp(arch.honor + bg.honorMod, 5, 95)
+          });
+          charIdx++;
         }
-      ]
-    };
-
-    const DAY_NAMES = ["週日", "週一", "週二", "週三", "週四", "週五（預備日）", "週六（安息日）"];
-    let gameData = FALLBACK_DATA;
-    let state = null;
-
-    function clamp(v, min, max) {
-      return Math.max(min, Math.min(max, v));
-    }
-
-    async function loadExternalData() {
-      const badge = document.getElementById("data-source-badge");
-      try {
-        const [pRes, fRes, eRes] = await Promise.all([
-          fetch("./data/professions.json"),
-          fetch("./data/festivals.json"),
-          fetch("./data/gospel_events.json")
-        ]);
-        if (pRes.ok && fRes.ok && eRes.ok) {
-          const [pJson, fJson, eJson] = await Promise.all([pRes.json(), fRes.json(), eRes.json()]);
-          if (pJson.professions && fJson.festivals && eJson.gospel_events) {
-            gameData = {
-              professions: pJson.professions,
-              festivals: fJson.festivals,
-              gospel_events: eJson.gospel_events
-            };
-            badge.textContent = "已讀取 /data/*.json";
-            badge.className = "pixel-badge text-xs px-2.5 py-1 bg-[#4ade80] text-[#1e1b4b] font-bold";
-          }
-        }
-      } catch (_) {
-        badge.textContent = "離線內建資料";
       }
-      renderProfessions();
     }
 
-    function renderProfessions() {
-      const grid = document.getElementById("profession-grid");
-      grid.innerHTML = "";
-      gameData.professions.forEach(p => {
-        const card = document.createElement("button");
-        card.type = "button";
-        const bgCls = PROF_COLORS[p.id] || "bg-white";
-        const avatar = PIXEL_AVATARS[p.id] || "";
-        card.className = `pixel-btn ${bgCls} p-4 text-left flex flex-col justify-between gap-3`;
-        card.innerHTML = `
-          <div class="flex items-start gap-3">
-            ${avatar}
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between gap-2">
-                <h3 class="text-lg font-bold text-[#1e1b4b]">${p.name}</h3>
-                <span class="pixel-badge font-pixel-en text-xs font-bold px-2 py-0.5 bg-[#fde047] text-[#1e1b4b] shrink-0">${p.base_wage_d.toFixed(1)} D/日</span>
-              </div>
-              <div class="text-xs text-[#334155] mt-2 space-y-1">
-                <div>起始現金：${p.starting_cash_d.toFixed(2)} D · 榮譽：${p.starting_honor >= 0 ? "+" : ""}${p.starting_honor}</div>
-                <div>羅馬抽成：${Math.round(p.roman_tax_rate * 100)}% · 每日耗體力：${p.stamina_cost_per_day}</div>
-              </div>
-            </div>
-          </div>
-          <div class="text-xs font-bold text-[#1d4ed8] self-end">▶ 選擇此出身開始</div>
-        `;
-        card.addEventListener("click", () => startGame(p));
-        grid.appendChild(card);
-      });
+    const BRANCH_LABELS = {
+      zealot: { text: "奮銳黨地下網", cls: "bg-[#fee2e2] text-[#991b1b]" },
+      roman_ally: { text: "羅馬權貴線", cls: "bg-[#e0e7ff] text-[#3730a3]" },
+      pharisee_strict: { text: "嚴守律法派", cls: "bg-[#f3e8ff] text-[#6b21a8]" },
+      essene: { text: "曠野修道線", cls: "bg-[#dcfce7] text-[#166534]" },
+      seeker: { text: "渴慕彌賽亞", cls: "bg-[#fef3c7] text-[#92400e]" },
+      healed_miracle: { text: "蒙主醫治", cls: "bg-[#d9f99d] text-[#365314]" },
+      disciple: { text: "跟隨主門徒", cls: "bg-[#fef08a] text-[#713f12]" },
+      secret_disciple: { text: "暗中門徒", cls: "bg-[#e0f2fe] text-[#075985]" },
+      worldly: { text: "世俗之路", cls: "bg-[#e5e7eb] text-[#374151]" },
+      debt_bonded: { text: "債務纏身", cls: "bg-[#fecaca] text-[#7f1d1d]" },
+      pella_refugee: { text: "逃往佩拉", cls: "bg-[#fef3c7] text-[#78350f]" },
+      elder_pillar: { text: "群體柱石", cls: "bg-[#d9f99d] text-[#365314]" }
+    };
+
+    const FOCUSES = [
+      { id: "work", label: "努力謀生", desc: "每年累積積蓄與商脈，但體力耗損較快，連續多年會觸發商機或過勞。", color: "bg-[#e6decb]" },
+      { id: "faith", label: "讀經祈禱", desc: "每年穩定提升屬靈信心，較早看清時代呼召，亦會吸引渴慕真理的同伴。", color: "bg-[#fef3c7]" },
+      { id: "health", label: "休養潔淨", desc: "每年恢復健康與禮儀潔淨度，降低疾病與早夭風險。", color: "bg-[#ecfccb]" },
+      { id: "family", label: "經營家室", desc: "每年提升社群榮譽與鄰里關係，累積一定年數會迎來成家、生子或家族扶持。", color: "bg-[#f3e8ff]" }
+    ];
+
+    // Expanded Event Pool: Life, Illness & Healing choices, Bereavement, Biblical Scenes & Branches
+    const EVENT_POOL = [
+      // Childhood & Youth
+      {
+        id: "ev_child_fever", minAge: 2, maxAge: 11, ref: "第一世紀童年", title: "突如其來的高熱與瘟疫",
+        desc: "鎮上流行起致命的熱病，你全身發燙、呼吸急促，父母心急如焚卻手頭拮据。",
+        choices: [
+          { label: "變賣家中銅器請希臘醫師來開草藥方", eff: { cash: -1.2, health: 18, world: 4 }, log: "花光積蓄買了苦澀草藥，高燒總算退去，但家境更加艱難。" },
+          { label: "由會堂長老抹油祈禱，靠意志力硬撐過去", eff: { health: 8, faith: 14, honor: 6 }, log: "家人徹夜為你祈禱，你在禱告聲中奇蹟似地度過了危險期。" },
+          { label: "沒錢醫治只能躺著喝井水忍耐", eff: { health: -16, world: -5 }, log: "高燒雖退，但自此落下體弱的病根。" }
+        ]
+      },
+      {
+        id: "ev_census", minAge: 6, maxAge: 16, ref: "人口普查與稅籍", title: "羅馬稅籍清查與抗稅暗潮",
+        desc: "巡撫下令重新登記戶口並加徵人頭稅，街坊開始流傳加利利人猶大號召抗稅的消息。",
+        choices: [
+          { label: "偷偷傳抄抗稅傳單，對羅馬充滿憤恨", addFlag: "zealot", eff: { world: 5, honor: 5, faith: -2 }, log: "你暗中記下了地下反抗組織的暗號（開啟【奮銳黨】支線）。" },
+          { label: "協助官員翻譯與登記，換取減免家稅", addFlag: "roman_ally", eff: { cash: 1.2, world: 12, honor: -10 }, log: "你嚐到了靠攏羅馬體制帶來的利益（開啟【羅馬權貴】支線）。" },
+          { label: "跟隨長老在會堂禱告，等候神所應許的拯救", addFlag: "seeker", eff: { faith: 14, honor: 6, cash: -0.3 }, log: "你把盼望寄託在先知書卷的彌賽亞應許上。" }
+        ]
+      },
+      {
+        id: "ev_temple_youth", minAge: 10, maxAge: 20, ref: "路加福音 2 / 會堂教育", title: "拉比的考驗與人生分岔",
+        desc: "一位知名的耶路撒冷文士來到你們鎮上講學，同時羅馬商隊也在招募年輕學徒。",
+        choices: [
+          { label: "拜入文士門下，嚴格背誦口傳律法", addFlag: "pharisee_strict", eff: { honor: 15, faith: 8, cash: -0.5 }, log: "你成為敬虔律法派的培養青年（開啟【嚴守律法】支線）。" },
+          { label: "加入羅馬商隊學記帳與希臘文", addFlag: "roman_ally", eff: { cash: 1.5, world: 15, honor: -5 }, log: "你學會了外邦人的商業與語言。" },
+          { label: "聽見曠野愛色尼派的呼召，嚮往離群潔淨", addFlag: "essene", eff: { purity: 30, faith: 12, world: -15 }, log: "你開始遠離塵囂，追求絕對的潔淨（開啟【曠野修道】支線）。" }
+        ]
+      },
+      // Illness & Healing Choices (Adulthood)
+      {
+        id: "ev_chronic_illness", minAge: 18, maxAge: 68, repeatable: true, cooldown: 12, ref: "馬可福音 5 / 約翰福音 5", title: "纏綿難癒的惡疾（醫治抉擇）",
+        desc: "你或家中親人染上了頑固的血漏或癱瘓，長期無法正常勞作，鄰里也因禮儀不潔而漸漸疏遠。",
+        choices: [
+          { label: "花盡所有積蓄去尋找名醫診治（可能無效）", eff: { cash: -2.5, health: 5, world: -10 }, log: "在好幾個醫生手裡受了許多苦，花盡了所有的，病勢卻沒有好轉。" },
+          { label: "聽聞拿撒勒人耶穌經過，擠進人群去求他醫治", addFlag: "healed_miracle", eff: { health: 32, purity: 40, faith: 25 }, log: "「你的信救了你！」積年的病痛竟在瞬間得了醫治與潔淨！" },
+          { label: "去畢士大池邊守候水動，或硬撐著不醫治", eff: { health: -12, cash: 0.4, faith: 4 }, log: "你在池邊等了許久卻沒人扶你下水，只能拖著病體繼續生活。" }
+        ]
+      },
+      {
+        id: "ev_blindness_crisis", minAge: 24, maxAge: 70, ref: "馬可福音 10 / 約翰福音 9", title: "視力模糊與生計危機",
+        desc: "長年風沙與勞累讓你的雙眼開始嚴重退化，若徹底失明，你就只能坐在城門口向路人乞討。",
+        choices: [
+          { label: "向羅馬藥商購買昂貴的眼膏塗抹", eff: { cash: -1.8, health: 12, world: 5 }, log: "眼膏暫時舒緩了發炎，但視力依然不如從前。" },
+          { label: "在大道旁大聲呼喊「大衛的子孫，可憐我！」", addFlag: "healed_miracle", eff: { health: 28, faith: 22, honor: -5 }, log: "有人喝斥你安靜，但主停下腳步醫好了你的眼睛！" },
+          { label: "咬牙省錢不看病，摸黑繼續做工", eff: { health: -18, cash: 0.8 }, log: "你省下了診金，卻在一次摔傷後身體大不如前。" }
+        ]
+      },
+      // Bereavement & Family Life
+      {
+        id: "ev_parent_passing", minAge: 20, maxAge: 48, ref: "路加福音 9:59-60", title: "家中長輩病危離世",
+        desc: "年邁的父親／母親突然病重離世，按照猶太習俗，你必須處理喪葬、守七日哀期，這會讓你陷入七天不潔與停工。",
+        choices: [
+          { label: "傾力辦一場體面的喪禮，守足七日哀期", eff: { cash: -1.8, honor: 18, purity: -30, health: -5 }, log: "你盡了人子的孝道，街坊鄰里都稱讚你的敬重。" },
+          { label: "簡樸安葬後立刻恢復工作維持家計", eff: { cash: -0.4, honor: -6, health: -4 }, log: "現實的債主不等人，你擦乾眼淚便重新拿起工具。" },
+          { label: "在悲痛中反思生命的短暫，更深尋求永生之道", addFlag: "seeker", eff: { cash: -0.8, faith: 18, world: -10 }, log: "死亡的陰影讓你開始認真思索死後與復活的盼望。" }
+        ]
+      },
+      {
+        id: "ev_family_marriage", minAge: 18, maxAge: 34, reqFocusYears: { family: 2 }, ref: "約翰福音 2:1-11", title: "迦拿的婚宴與成家之喜",
+        desc: "因為你近年用心經營家室與鄰里，媒人為你促成了一門親事，婚宴還剛好請到拿撒勒的拉比與門徒前來坐席！",
+        choices: [
+          { label: "熱鬧設宴成家，竟親眼見證水變美酒的神蹟", addFlag: "seeker", eff: { cash: -1.5, honor: 15, faith: 18, health: 6 }, log: "你在婚宴的歡呼聲中組建了自己的家庭，並見證了主頭一件神蹟。" },
+          { label: "低調成婚省下宴席錢，添購生財器具", eff: { cash: -0.5, world: 10, honor: 6 }, log: "你們夫妻同心開始精打細算地過日子。" },
+          { label: "因負擔不起聘金而婉拒這門親事", eff: { cash: 0.5, honor: -6, world: 4 }, log: "你選擇繼續獨身打拚。" }
+        ]
+      },
+      // Focus-triggered Special Events
+      {
+        id: "ev_work_burnout", minAge: 22, maxAge: 65, reqFocusYears: { work: 4 }, ref: "路加福音 12:16-21", title: "倉庫滿溢與積勞成疾",
+        desc: "你連續多年把重心放在努力賺錢，生意與手藝蒸蒸日上，但身體開始出現胸悶與劇痛。",
+        choices: [
+          { label: "停下擴張去好好休養並接濟窮人", eff: { cash: -1.5, health: 20, faith: 12, honor: 12 }, log: "你及時煞車，明白人的生命不在乎家道豐富。" },
+          { label: "花錢買補藥繼續拼命擴建倉庫與船隻", eff: { cash: 3.5, world: 18, health: -16 }, log: "你的財富暴增，但醫生警告你隨時可能倒下。" },
+          { label: "把部分盈餘交給羅馬商會投資放貸", addFlag: "roman_ally", eff: { cash: 2.5, world: 15, honor: -10 }, log: "你加入了跨城商業網絡。" }
+        ]
+      },
+      // Biblical Scenes & Regional Encounters
+      {
+        id: "ev_cana_storm", minAge: 16, maxAge: 55, reqMinYearAD: 27, reqMaxYearAD: 33, ref: "馬可福音 4:35-41", title: "加利利海的突發狂風",
+        desc: "傍晚渡湖時突然刮起猛烈暴風，浪打進船裡眼看就要翻覆，鄰船的人正驚恐呼喊那位在船尾睡著的教師。",
+        choices: [
+          { label: "緊抓船槳死命划水自救", eff: { health: -12, world: 6 }, log: "在驚濤駭浪中耗盡體力，好不容易撿回一命。" },
+          { label: "跟著眾人呼喊救命，親眼看見風浪瞬間平靜！", addFlag: "seeker", eff: { faith: 24, honor: 4 }, log: "「這到底是誰，連風和海也聽從他了！」你永生難忘那一刻。" },
+          { label: "為保命把價值 1.2 D 的貨物全拋進海裡", eff: { cash: -1.2, health: 4 }, log: "破財消災，船終於平安靠岸。" }
+        ]
+      },
+      {
+        id: "ev_ten_lepers", minAge: 16, maxAge: 60, reqMinYearAD: 28, reqMaxYearAD: 33, ref: "路加福音 17:11-19", title: "撒馬利亞邊境的十個大麻瘋",
+        desc: "你在前往耶路撒冷途中遇見十個患麻瘋的人遠遠喊叫，耶穌吩咐他們去給祭司察看，他們走著走著竟都潔淨了！",
+        choices: [
+          { label: "看見唯有一個撒馬利亞人回來感謝，深感震撼", addFlag: "seeker", eff: { faith: 20, purity: 20, honor: -4 }, log: "你開始放下對撒馬利亞人的百年偏見。" },
+          { label: "只覺得那是祭司誤診，迅速趕路去聖殿", eff: { world: 8, faith: -6 }, log: "你不願多管閒事。" },
+          { label: "停下來幫助那位沒錢買祭牲的康復者", eff: { cash: -0.6, honor: 10, faith: 12 }, log: "你的慷慨讓一個重獲新生的家庭得以團圓。" }
+        ]
+      },
+      {
+        id: "ev_rich_young_ruler", minAge: 16, maxAge: 55, reqMinYearAD: 28, reqMaxYearAD: 33, ref: "馬可福音 10:17-22", title: "「我該做什麼才能承受永生？」",
+        desc: "市集上有名年輕富豪跑來跪在耶穌腳前求問永生，耶穌看著他、愛他，卻對他說：「去變賣你所有的，分給窮人，還要來跟從我。」",
+        choices: [
+          { label: "看見那富豪憂憂愁愁地走了，自己也深受警醒", eff: { faith: 16, world: -10 }, log: "你開始反思錢財是否已成為自己心中的偶像。" },
+          { label: "暗想：若連守誡命的富人都這麼難，那我更該多存錢保障自己", eff: { world: 14, cash: 0.8, faith: -8 }, log: "你更加緊緊抓住手裡的第納爾。" },
+          { label: "跟著耶穌的門徒一起發放食物給城裡的乞丐", eff: { cash: -0.5, honor: 12, faith: 14 }, log: "施比受更為有福，你在付出中感到踏實。" }
+        ]
+      },
+      {
+        id: "ev_zealot_cell", minAge: 18, maxAge: 55, reqFlag: "zealot", ref: "支線 · 奮銳黨", title: "地下武器庫的秘密集會",
+        desc: "抗羅馬青年邀你深夜參加秘密集會，他們計畫襲擊羅馬收稅官的馬車！",
+        choices: [
+          { label: "拔出短劍參與伏擊，為以色列流血！", eff: { cash: 2.5, health: -20, honor: 15, faith: -10 }, log: "伏擊成功但你身受重傷，從此過上躲避羅馬密探的生活。" },
+          { label: "臨陣退縮並暗中向羅馬百夫長通風報信", addFlag: "roman_ally", eff: { cash: 3.5, world: 20, honor: -30 }, log: "你領取了鉅額賞金，卻徹底背叛了昔日同伴。" },
+          { label: "勸阻他們放下刀劍，想起曾聽過的和平福音", addFlag: "seeker", eff: { faith: 15, honor: -8, world: -10 }, log: "你退出了地下組織，開始尋找真正的拯救之道。" }
+        ]
+      },
+      {
+        id: "ev_roman_patron", minAge: 20, maxAge: 58, reqFlag: "roman_ally", ref: "支線 · 羅馬體制", title: "羅馬總督府的包稅合約",
+        desc: "賞識你的羅馬官員開出肥缺：只要替他向鄉親多徵 30% 過路費，就能分得豐厚紅利。",
+        choices: [
+          { label: "欣然簽約！有錢有勢才是真的", eff: { cash: 5.0, world: 25, honor: -25, faith: -15 }, log: "你一夜暴富，出入有僕役跟隨，卻被鄰里唾棄。" },
+          { label: "只收法定稅額，暗中少報救濟窮人", eff: { cash: 1.2, honor: 10, faith: 8 }, log: "你在體制內盡力保持良心，贏得部分百姓敬重。" },
+          { label: "當場辭去官差，不想再欺壓同胞", addFlag: "seeker", eff: { cash: -1.5, world: -20, faith: 18, honor: 15 }, log: "你放棄了高薪厚祿，重新過回簡樸卻自由的日子。" }
+        ]
+      },
+      {
+        id: "ev_pharisee_debate", minAge: 20, maxAge: 58, reqFlag: "pharisee_strict", ref: "支線 · 嚴守律法", title: "會堂長老的審判席",
+        desc: "會堂抓到一名在安息日摘麥穗或治病的窮人，長老們要你表態是否將他逐出會堂。",
+        choices: [
+          { label: "鐵面無私，依古人的遺傳嚴厲定罪", eff: { honor: 18, purity: 10, faith: -12, world: 10 }, log: "你在教界聲望大增，卻變得越來越冷酷。" },
+          { label: "引用「我喜愛憐恤，不喜愛祭祀」替他求情", addFlag: "seeker", eff: { honor: -12, faith: 20, world: -10 }, log: "長老們怒視著你，但那名窮人感激涕零。" },
+          { label: "保持沉默，私下塞給那窮人幾枚銅錢", eff: { cash: -0.4, honor: 2, faith: 6 }, log: "你選擇了明哲保身，卻也保留了一絲善意。" }
+        ]
+      },
+      {
+        id: "ev_five_loaves", minAge: 14, maxAge: 60, reqMinYearAD: 28, reqMaxYearAD: 33, ref: "約翰福音 6:1-14", title: "野地黃昏的五餅二魚",
+        desc: "天色已晚，數千名聽道的人又餓又累。你背包裡剛好有剛買好的五個大麥餅和兩條魚。",
+        choices: [
+          { label: "毫不猶豫交出去，看著主擘餅祝福給眾人吃飽", addFlag: "seeker", eff: { faith: 24, health: 10, cash: -0.6 }, log: "你親眼見證了幾塊餅餵飽數千人的神蹟！" },
+          { label: "藏起來自己吃，順便高價賣給飢餓的富人", eff: { cash: 2.2, world: 12, honor: -15, faith: -10 }, log: "你發了一筆橫財，卻感到莫名的孤單。" },
+          { label: "分給身旁的小孩半塊餅，自己留著趕路", eff: { health: 4, honor: 6, faith: 8 }, log: "善意在人群中傳遞開來。" }
+        ]
+      },
+      {
+        id: "ev_good_samaritan", minAge: 18, maxAge: 62, ref: "路加福音 10:25-37", title: "耶利哥山路的血泊旅人",
+        desc: "偏僻山路上躺著一名被強盜打得半死的陌生人。前方的祭司和利未人都繞道走了，你該怎麼辦？",
+        choices: [
+          { label: "停下來用油和酒包紮他，付 1.5 D 託客店照料", eff: { cash: -1.5, purity: -30, faith: 18, honor: 12 }, log: "你雖然染上血污且破財，卻活出了「愛鄰舍」的真義。" },
+          { label: "怕沾染死屍不潔誤了朝聖，快步趕路", eff: { purity: 5, faith: -10, world: 5 }, log: "你按時趕到了聖殿，但一路心神不寧。" },
+          { label: "趁沒人看見，摸走他身上僅剩的銀幣", eff: { cash: 1.5, faith: -20, honor: -20 }, log: "你的良心從此多了一道難以抹去的陰影。" }
+        ]
+      },
+      // Post-Calling Branching Events (Life goes on regardless of choice!)
+      {
+        id: "ev_post_pentecost", minAge: 16, maxAge: 75, reqMinYearAD: 33, reqCalled: "followed", ref: "使徒行傳 2–4", title: "五旬節與初代教會的逼迫",
+        desc: "跟隨主之後，耶路撒冷教會日益壯大，但大公會的祭司開始逮捕見證人。",
+        choices: [
+          { label: "變賣多餘積蓄支持使徒與窮苦寡婦", eff: { cash: -2.0, faith: 20, honor: 15, world: -15 }, log: "你在愛與分享的群體中經歷了極大的喜樂。" },
+          { label: "在街頭放膽見證主復活，結果被關進監牢一夜", eff: { health: -12, faith: 22, honor: 10 }, log: "即使被鞭打釋放，你仍為配得為主名受辱而歡喜。" },
+          { label: "務實管理飯食與帳務，照顧希臘語寡婦", eff: { honor: 18, faith: 12, cash: 0.3 }, log: "你成為初代教會不可或缺的忠心執事。" }
+        ]
+      },
+      {
+        id: "ev_post_emmaus", minAge: 16, maxAge: 75, reqMinYearAD: 33, reqCalled: "followed", ref: "路加福音 24 / 使徒行傳", title: "在危機中經歷主的同在",
+        desc: "傳道旅途中遭遇強盜與重病，同伴大多散去，你在絕望中向主呼求。",
+        choices: [
+          { label: "在擘餅與禱告中重新得力，繼續前往安提阿", eff: { health: 16, faith: 22 }, log: "你的身體與靈魂同時得到了奇妙的恢復。" },
+          { label: "暫時留在當地休養，用織帳棚維持生計", eff: { health: 12, cash: 1.0, faith: 10 }, log: "你一邊工作一邊向鄰居作見證。" },
+          { label: "因信心動搖而返鄉過平靜生活", eff: { health: 10, world: 10, faith: -10 }, log: "你回到了熟悉的家鄉小村。" }
+        ]
+      },
+      {
+        id: "ev_post_secret_nicodemus", minAge: 16, maxAge: 78, reqMinYearAD: 33, reqCalled: "secret", ref: "暗中門徒線", title: "體制內的暗夜抉擇",
+        desc: "你選擇暗中作門徒並留在原本的社會位置上。今天，公會或羅馬官府下令逮捕一名你認識的基督徒。",
+        choices: [
+          { label: "冒著身分曝光的風險，暗中放走他並給他盤纏", addFlag: "disciple", eff: { cash: -1.5, faith: 22, world: -15, honor: -10 }, log: "你不再躲藏，選擇站在真理這一邊。" },
+          { label: "花錢打點關係減輕他的刑罰，自己繼續潛伏", eff: { cash: -2.0, faith: 8, honor: 5 }, log: "你用金錢與人脈默默保護了幾位弟兄。" },
+          { label: "為了保住家業與性命，簽字批准逮捕令", addFlag: "worldly", eff: { world: 15, faith: -25, honor: 5 }, log: "你保住了地位，但那一晚徹夜難眠。" }
+        ]
+      },
+      {
+        id: "ev_post_worldly_empire", minAge: 16, maxAge: 78, reqMinYearAD: 33, reqCalled: "declined", ref: "世俗後半生", title: "大饑荒中的財富與良心",
+        desc: "你當初選擇留在熟悉的世界打拚。主後 46 年猶太地遭遇大饑荒，糧價暴漲三倍，你的倉庫還有餘糧。",
+        choices: [
+          { label: "高價囤積居奇，趁這波災荒大賺一筆！", eff: { cash: 6.0, world: 25, honor: -25, faith: -15 }, log: "你成了全城首富，卻發現沒人真正敬重你。" },
+          { label: "開倉平價賣糧給鄉親，甚至免費施捨", eff: { cash: -2.0, honor: 25, faith: 15 }, log: "看著受助的鄰居，你忽然想起那位拿撒勒人的教導。" },
+          { label: "帶家人遷往亞歷山大港經商避災", eff: { cash: 3.0, health: 5, world: 15 }, log: "你在海外建立起龐大的商業版圖。" }
+        ]
+      },
+      {
+        id: "ev_post_war_66", minAge: 45, maxAge: 85, reqMinYearAD: 62, ref: "主後 66–70 年歷史劇變", title: "猶太戰爭與聖殿圍城",
+        desc: "反羅馬起義全面爆發，提多將軍的大軍正包圍耶路撒冷，瘟疫與戰火蔓延全境！",
+        choices: [
+          { label: "想起主曾預言「見軍兵圍城就當逃往山上」，立刻撤離", eff: { health: 12, cash: -1.5, faith: 15 }, log: "你帶著家人逃往約旦河東的佩拉，躲過了毀滅性的劫難。" },
+          { label: "留守城內保護鄰里與老人直到最後", eff: { health: -25, honor: 20, faith: 10 }, log: "你在戰火中展現了驚人的勇氣與犧牲。" },
+          { label: "花重金買通羅馬軍官乘船離開猶太地", eff: { cash: -4.0, health: 10, world: 10 }, log: "你保住了性命與部分家產，從此流散海外。" }
+        ]
+      },
+      {
+        id: "ev_late_reflection", minAge: 55, maxAge: 90, reqCalled: "declined", ref: "晚年回望", title: "孫輩口中的復活故事",
+        desc: "步入晚年，你抱著年幼的孫子坐在院子裡，他突然問你：「聽說你年輕時曾親眼見過耶穌，是真的嗎？」",
+        choices: [
+          { label: "含淚點頭：「是的，他確實愛過我…你們要去跟隨他。」", addFlag: "disciple", eff: { faith: 30, world: -20 }, log: "在人生最後的黃昏，你終於敞開心門向下一代見證了主。" },
+          { label: "嘆口氣說：「那都是過去的傳說了，好好過日子吧。」", eff: { world: 5 }, log: "你帶著淡淡的遺憾繼續平靜度日。" }
+        ]
+      }      ,
+      {
+        id: "ev_acts_stephen", minAge: 16, maxAge: 78, reqMinYearAD: 34, ref: "使徒行傳 7–8", title: "司提反殉道與大逼迫四散",
+        desc: "公會用石頭打死了執事司提反，耶路撒冷爆發劇烈逼迫，信徒紛紛四散到猶太和撒馬利亞各地。",
+        choices: [
+          { label: "收留四散避難的信徒，分擔食糧與住處", eff: { cash: -1.5, faith: 18, honor: 12, world: -10 }, log: "你在動盪中成為患難弟兄的避難所。" },
+          { label: "隨著商隊離境暫避風頭，將見證帶往外地", eff: { health: 6, faith: 10, cash: 0.5 }, log: "流離反而讓你把拿撒勒人的消息帶到更遠的城鎮。" },
+          { label: "緊閉門戶明哲保身，避免被牽連入獄", eff: { world: 12, faith: -10, honor: -5 }, log: "你平安度過了風波，卻感到內心有些沉重。" }
+        ]
+      },
+      {
+        id: "ev_acts_cornelius", minAge: 16, maxAge: 80, reqMinYearAD: 38, ref: "使徒行傳 10–11", title: "外邦人也領受了聖靈",
+        desc: "消息傳遍猶太地：該撒利亞的羅馬百夫長哥尼流全家竟也受洗歸主！傳統猶太鄰里對此議論紛紛。",
+        choices: [
+          { label: "讚歎神的恩典臨到萬邦，不再排斥外邦人", eff: { faith: 18, purity: 10, world: -10 }, log: "你放下世代相傳的隔閡，看見更寬廣的國度。" },
+          { label: "仍堅持飲食與潔淨條例，但尊重神的主權", eff: { faith: 8, purity: 15, honor: 6 }, log: "你在傳統與新時代之間尋找平衡。" },
+          { label: "憤怒斥責這是破壞祖宗規矩的異端", eff: { world: 12, faith: -15, purity: 20 }, log: "你緊抓律法條文，與新生的群體漸行漸遠。" }
+        ]
+      },
+      {
+        id: "ev_acts_james_peter", minAge: 18, maxAge: 82, reqMinYearAD: 42, ref: "使徒行傳 12", title: "亞基帕王逼迫與暗夜禱告",
+        desc: "希律亞基帕王用刀殺了使徒雅各，又把彼得囚在監裡，全城人心惶惶，信徒在馬可樓上切切禱告。",
+        choices: [
+          { label: "通宵加入禱告會，隨後聽見彼得奇蹟獲釋敲門！", eff: { faith: 22, health: -4, honor: 10 }, log: "親歷神蹟般的禱告應允，你的信心大得堅固。" },
+          { label: "白天照常工作，暗中為受苦的家庭送去餅與銀錢", eff: { cash: -1.0, faith: 12, honor: 12 }, log: "你用實際的行動撐住了幾個破碎的家庭。" },
+          { label: "害怕羅馬與希律密探，徹底切斷與教會的往來", eff: { world: 14, faith: -18 }, log: "你在恐懼中選擇了沈默與疏離。" }
+        ]
+      },
+      {
+        id: "ev_acts_antioch_famine", minAge: 16, maxAge: 84, reqMinYearAD: 44, ref: "使徒行傳 11:27-30", title: "革老丟年間大饑荒與遠方捐助",
+        desc: "主後四十餘年猶太地連年旱災，糧價飛漲。安提阿的信徒竟託巴拿巴與掃羅送來捐項賑濟猶太弟兄！",
+        choices: [
+          { label: "協助分發外邦教會送來的糧食給飢餓寡婦", eff: { faith: 16, honor: 16, cash: 0.4 }, log: "跨地域的愛心讓絕望中的猶太村莊重燃盼望。" },
+          { label: "咬緊牙關自行耕作度日，把配額讓給更弱小的人", eff: { health: -6, faith: 15, honor: 18 }, log: "你雖然瘦了一圈，卻贏得全村的敬重。" },
+          { label: "趁糧荒向外地高利貸借款擴充田產", eff: { cash: 3.5, world: 18, honor: -15 }, log: "你在饑荒中累積了土地，卻與鄉鄰生出嫌隙。" }
+        ]
+      },
+      {
+        id: "ev_acts_paul_epistle", minAge: 18, maxAge: 86, reqMinYearAD: 49, reqCalled: "followed", ref: "使徒行傳 15–20 / 書信時代", title: "海外宣教與保羅書信傳閱",
+        desc: "從以弗所與哥林多返鄉的弟兄帶來一卷抄寫的書信，述說福音已在羅馬帝國各城邦傳開。",
+        choices: [
+          { label: "在聚會中朗讀書信並抄寫副本送往鄰村", eff: { faith: 20, honor: 14, cash: -0.6 }, log: "你協助保存並傳遞了初代教會寶貴的書信。" },
+          { label: "奉獻銀錢支持海外宣教士的旅費", eff: { cash: -2.0, faith: 18, world: -10 }, log: "你雖未曾遠行，卻成為遠方宣教工場的同工。" },
+          { label: "專注牧養本地老弱信徒，堅守家鄉小教會", eff: { faith: 14, health: 4, honor: 12 }, log: "你在家鄉成為眾人倚靠的屬靈長輩。" }
+        ]
+      },
+      {
+        id: "ev_post_secret_synagogue", minAge: 18, maxAge: 84, reqMinYearAD: 40, reqCalled: "secret", ref: "暗中門徒後半生", title: "會堂驅逐令下的暗夜試煉",
+        desc: "地方會堂長老懷疑你私下接濟「拿撒勒教門」，當眾要求你表態咒詛那位木匠。",
+        choices: [
+          { label: "拒絕違背良心，當眾承認自己信靠主名！", addFlag: "disciple", eff: { faith: 28, honor: -12, world: -20 }, log: "你忍了多年的秘密終於在眾人面前化為勇敢的見證。" },
+          { label: "以律法條文巧妙周旋，保住席位繼續暗中保護弟兄", eff: { faith: 8, honor: 8, world: 6 }, log: "你像尼哥底母一樣，在體制內走著孤單卻關鍵的路。" },
+          { label: "低頭迎合長老的要求，從此徹底遠離信徒", addFlag: "worldly", eff: { world: 18, faith: -25, honor: 5 }, log: "你保住了會堂的體面，心卻像冬夜般冰冷。" }
+        ]
+      },
+      {
+        id: "ev_post_worldly_encounter", minAge: 20, maxAge: 84, reqMinYearAD: 40, reqCalled: "declined", ref: "世俗後半生", title: "昔日同鄉的貧窮見證",
+        desc: "你在市集偶遇一位當年選擇跟隨主的同鄉。他因逼迫失去了田產，衣衫簡樸卻眼神平靜。",
+        choices: [
+          { label: "請他吃一頓熱飯，並私下塞給他幾枚第納爾", eff: { cash: -1.5, faith: 14, honor: 10 }, log: "聽著他分享這幾年的經歷，你內心久違地被觸動。" },
+          { label: "笑他當初太傻，炫耀自己這幾年攢下的家業", eff: { world: 15, faith: -10, honor: -8 }, log: "你們各走各的路，但夜深時他的眼神仍揮之不去。" },
+          { label: "邀請他來你的作坊幫忙，給他一份安穩工錢", eff: { cash: 0.8, honor: 14, faith: 10 }, log: "你用自己的方式照顧了這位老朋友。" }
+        ]
+      },
+      {
+        id: "ev_zealot_sicarii", minAge: 20, maxAge: 82, reqMinYearAD: 52, ref: "主後 50–65 年猶太動盪", title: "西卡里刺客與反羅馬暗潮",
+        desc: "猶太地總督貪腐橫行，街頭出現懷藏短劍的西卡里激進分子，整個省分正一步步滑向戰火。",
+        choices: [
+          { label: "勸阻村裡的年輕人別拿刀劍，專心耕作與祈禱", eff: { faith: 12, honor: 12, world: -8 }, log: "你記起「動刀的必死在刀下」，保住了村莊的平靜。" },
+          { label: "暗中捐款支持反抗羅馬的武裝勢力", addFlag: "zealot", eff: { cash: -2.0, world: 15, honor: 5 }, log: "你把希望寄託在刀劍與政治翻轉之上。" },
+          { label: "變賣部分不動產換成銀幣以備隨時遷徙", eff: { cash: 2.5, health: 4, world: 8 }, log: "你的謹慎預備讓家人在亂世中多了一分餘裕。" }
+        ]
+      },
+      {
+        id: "ev_family_next_gen", minAge: 42, maxAge: 84, reqFocusYears: { family: 2 }, ref: "家族與信仰傳承", title: "晚輩成家與人生叮囑",
+        desc: "多年經營家室讓你看見下一代長大成人。他們即將立業成家，圍在燈火旁聽你講述這輩子最深的體會。",
+        choices: [
+          { label: "把信仰與憐憫窮人的信念作為家訓傳下去", eff: { faith: 18, honor: 16, cash: -1.0 }, log: "你在家族裡留下了比金銀更長久的屬靈遺產。" },
+          { label: "把多年累積的田產或手藝妥善交棒給晚輩", eff: { honor: 18, cash: 1.5, health: 6 }, log: "家族生計穩固交接，你感到肩頭輕鬆了許多。" },
+          { label: "叮囑他們在羅馬亂世中低調自保、切莫惹事", eff: { world: 10, honor: 6, health: 4 }, log: "晚輩記住了你的務實忠告。" }
+        ]
+      },
+      {
+        id: "ev_elder_illness_care", minAge: 52, maxAge: 88, repeatable: true, cooldown: 9, ref: "晚年醫治抉擇", title: "歲月侵蝕下的病痛與照料",
+        desc: "年歲漸長，關節劇痛與寒熱反覆發作。家人問你要不要請醫師來看看？",
+        choices: [
+          { label: "請城市裡的希臘醫師調配草藥與膏油（花費 2.2 第納爾）", eff: { cash: -2.2, health: 18, world: 4 }, log: "經過細心診治與調養，你的體力恢復了不少。" },
+          { label: "請教會長老或敬虔鄰里按手抹油祈禱，配合靜養", eff: { health: 14, faith: 14, purity: 15 }, log: "你在祈禱與群體的看顧中得著平安與康復。" },
+          { label: "捨不得花錢，咬牙硬撐繼續幹活", eff: { health: -14, cash: 0.6 }, log: "病根未除，你的身體明顯衰弱了許多。" }
+        ]
+      },
+      {
+        id: "ev_roman_tax_audit", minAge: 20, maxAge: 82, repeatable: true, cooldown: 11, ref: "第一世紀民生考驗", title: "羅馬巡撫加徵稅賦與歉收",
+        desc: "今年雨水不足加上羅馬駐軍加徵軍糧稅，稅吏帶著兵丁挨家挨戶清點收成。",
+        choices: [
+          { label: "如實繳納凱撒的稅金，省吃儉用撐過今年", eff: { cash: -1.8, honor: 8, health: -4 }, log: "雖然手頭緊絀，你清清白白地度過了稅季。" },
+          { label: "向親友或會堂鄰里彼此幫補、共渡難關", eff: { cash: -0.6, faith: 8, honor: 12 }, log: "患難中的守望讓鄰里情誼更加深厚。" },
+          { label: "設法藏起部分穀物與銀錢避稅", eff: { cash: 1.4, world: 12, honor: -8 }, log: "你保住了一些私房錢，卻整年提心吊膽。" }
+        ]
+      }      ,
+      // Profession-Specific & Socio-Economic Resistance Events
+      {
+        id: "ev_debt_bondage", minAge: 16, maxAge: 78, repeatable: true, cooldown: 10, reqMaxCash: -0.5,
+        ref: "第一世紀債務危機", title: "債台高築與賣身抵債的威脅",
+        desc: "連年稅負與入不敷出讓你欠下沉重債務，債主帶著羅馬契據上門，揚言要將你和家人扣押為債僕！",
+        choices: [
+          { label: "向會堂或教會弟兄求助，以互助捐項贖回自由", reqMinFaith: 35, eff: { cash: 2.5, honor: -6, faith: 12 }, log: "弟兄姊妹湊錢替你還清了債務，你免於淪為奴僕。" },
+          { label: "變賣家中最後的田產與器具抵債，從頭來過", eff: { cash: 2.0, world: -10, honor: -8 }, log: "你傾家蕩產還清債務，雖一無所有卻保住了自由身。" },
+          { label: "被迫簽下長期勞役賣身契，失去部分人身自由", addFlag: "debt_bonded", eff: { cash: 1.5, health: -12, honor: -15 }, log: "沉重的勞役折磨著你的身體與尊嚴。" }
+        ]
+      },
+      {
+        id: "ev_purity_exclusion", minAge: 14, maxAge: 80, repeatable: true, cooldown: 10, reqMaxPurity: 35,
+        ref: "利未記潔淨條例", title: "禮儀不潔與會堂門外的羞辱",
+        desc: "因長期接觸病患、外邦人或疏於潔淨，你的禮儀潔淨度過低，會堂守門人拒絕讓你進入過節。",
+        choices: [
+          { label: "花錢購買贖罪鴿子並到浸禮池行潔淨禮（花費 0.9 D）", eff: { cash: -0.9, purity: 65, honor: 8 }, log: "完成潔淨禮後，你重新獲准進入會堂與聖殿外院。" },
+          { label: "想起耶穌曾摸過大麻瘋病人，內心看輕形式主義", eff: { faith: 10, purity: 15, world: -5 }, log: "你開始思考神看重的是內心潔淨，而非外在禮儀。" },
+          { label: "羞愧地躲在家中，不再參與任何社群聚會", eff: { honor: -10, health: -4 }, log: "孤立讓你與鄰里的關係逐漸疏遠。" }
+        ]
+      },
+      {
+        id: "ev_arch_tax_zacchaeus", minAge: 18, maxAge: 65, reqArchs: ["tax"],
+        ref: "路加福音 19:1-10", title: "稅關帳冊與四倍償還的震撼",
+        desc: "你聽聞耶利哥的稅吏長撒該接待耶穌後，竟當眾宣布把一半家產分給窮人，訛詐誰就還他四倍！同僚們都在嘲笑他。",
+        choices: [
+          { label: "受撒該激勵，清查帳冊並退還超收的稅款", addFlag: "seeker", eff: { cash: -2.5, faith: 22, honor: 20, world: -18 }, log: "你退還了不義之財，生平第一次感到良心坦蕩。" },
+          { label: "表面敷衍，暗中繼續在羅馬稅額上加收手續費", eff: { cash: 3.5, world: 18, honor: -15, faith: -10 }, log: "你的錢袋更鼓了，但街坊背地裡都唾棄你的名字。" },
+          { label: "嚴格只按羅馬法定稅率徵收，不再多取一文", eff: { cash: 0.5, honor: 12, faith: 8 }, log: "你在艱難的職位上守住了最後一分底線。" }
+        ]
+      },
+      {
+        id: "ev_arch_fisher_catch", minAge: 16, maxAge: 65, reqArchs: ["fisher"],
+        ref: "路加福音 5:1-11", title: "整夜勞力卻一無所獲的清晨",
+        desc: "你在加利利海撒網一整夜，魚簍卻空空如也。岸邊的漁夫都在洗網，家中還等著買餅與繳魚稅。",
+        choices: [
+          { label: "憑著信心把船開到水深之處再撒一次網！", eff: { cash: 2.8, faith: 16, health: -4 }, log: "奇蹟般滿滿一網大魚差點壓沉漁船，讓你敬畏不已。" },
+          { label: "收網回家修補破洞，向同行借點乾魚應急", eff: { cash: -0.4, honor: 6, health: 4 }, log: "雖然辛苦，你仍踏實守著自己的本分。" },
+          { label: "冒險在羅馬巡邏艇眼皮下偷捕免稅深水魚", eff: { cash: 2.0, world: 12, honor: -8 }, log: "你換來了幾枚銀幣，卻差點被稅吏沒收漁船。" }
+        ]
+      },
+      {
+        id: "ev_arch_priest_temple", minAge: 18, maxAge: 68, reqArchs: ["priest_kin", "scribe"],
+        ref: "聖殿與公會", title: "大祭司院內的良心密議",
+        desc: "耶路撒冷宗教高層對民間新興的拿撒勒派極為忌憚，長老們要求你簽署聯名文書，定罪那些在聖殿講道的人。",
+        choices: [
+          { label: "效法迦瑪列主張「若出於人必敗壞，若出於神不可敵」", addFlag: "seeker", eff: { faith: 16, honor: 10, world: -8 }, log: "你的溫和諫言雖遭冷眼，卻保住了公義的立場。" },
+          { label: "為了維護家族與聖殿秩序，果斷簽字贊成驅逐", addFlag: "pharisee_strict", eff: { honor: 14, world: 15, faith: -15 }, log: "你的地位更加穩固，但內心對真理的聲音逐漸麻木。" },
+          { label: "稱病缺席會議，不願表態得罪任何一方", eff: { health: -4, world: 6 }, log: "你躲過了政治風波，卻也錯失了表態的勇氣。" }
+        ]
+      },
+      {
+        id: "ev_arch_servant_master", minAge: 16, maxAge: 65, reqArchs: ["servant"],
+        ref: "第一世紀僕役命運", title: "羅馬主人家的危機與恩典",
+        desc: "你服事的羅馬主人家裡突遭變故，主人重病臥床，管家趁亂打算捲款潛逃。",
+        choices: [
+          { label: "忠心守候病榻並制止管家偷竊，感動了主人", eff: { cash: 2.0, honor: 20, faith: 10 }, log: "主人康復後厚賞了你，甚至承諾日後給你自由書契。" },
+          { label: "趁亂多拿幾枚第納爾，悄悄逃往外地重新做人", eff: { cash: 3.0, world: 15, honor: -20 }, log: "你逃出了奴役，卻終生擔心被羅馬捕快認出。" },
+          { label: "日夜禱告求神醫治主人，展現僕人的溫柔見證", eff: { faith: 18, health: -6, honor: 12 }, log: "你的祈禱與照顧讓這戶羅馬人家初次聽聞以色列的神。" }
+        ]
+      },
+      {
+        id: "ev_faith_rabbi_disciple", minAge: 22, maxAge: 75, reqFocusYears: { faith: 5 },
+        ref: "生活重心里程碑 · 讀經祈禱", title: "會堂與群體中的屬靈長者",
+        desc: "多年堅持讀經與禱告，讓你對先知書與律法瞭如指掌，鄰里與年輕人都開始來向你請教真理。",
+        choices: [
+          { label: "免費教導貧苦孩童與寡婦識字讀經", addFlag: "elder_pillar", eff: { faith: 18, honor: 20, world: -10 }, log: "你成了村裡人人敬重的真理導師。" },
+          { label: "收受富商子弟的束脩，開設私塾講學", eff: { cash: 2.5, honor: 10, world: 10 }, log: "學識為你帶來體面的收入與名望。" }
+        ]
+      },
+      // Roman History, Wars, Famines & Natural Disasters
+      {
+        id: "ev_hist_census_quirinius", minAge: 6, maxAge: 45, reqMinYearAD: 6, reqMaxYearAD: 12,
+        ref: "公元 6 年歷史事件 · 使徒行傳 5:37", title: "居里扭戶口普查與加利利抗稅起義",
+        desc: "羅馬敘利亞總督居里扭強制進行全境財產普查！加利利人猶大號召百姓「除神以外不認凱撒為主」，爆發流血起義。",
+        choices: [
+          { label: "忍痛登記戶籍繳稅，保全一家老小的性命", eff: { cash: -1.5, health: 4, honor: -4 }, log: "你在羅馬軍團的刺刀下低頭忍耐，保全了家族。" },
+          { label: "暗中同情並資助抗稅義軍的糧草", addFlag: "zealot", eff: { cash: -1.2, world: 10, faith: 8 }, log: "這場起義雖被血腥鎮壓，反抗的火種卻埋進你心裡。" },
+          { label: "帶著家人暫時躲進山洞避開清查", eff: { health: -8, cash: -0.8 }, log: "熬過幾個月風餐露宿，才敢回到村裡。" }
+        ]
+      },
+      {
+        id: "ev_hist_pilate_aqueduct", minAge: 14, maxAge: 70, reqMinYearAD: 26, reqMaxYearAD: 35,
+        ref: "公元 26–33 年歷史 · 路加福音 13:1", title: "彼拉多挪用聖殿庫銀與水道流血案",
+        desc: "羅馬巡撫本丟彼拉多強行挪用聖殿奉獻箱的金銀去修築輸水道！耶路撒冷群眾怒吼抗議，混入人群的羅馬便衣士兵拔出木棒痛打百姓。",
+        choices: [
+          { label: "急忙拉起跌倒的老人撤離現場，免於捲入屠殺", eff: { health: -6, honor: 14, faith: 8 }, log: "你在混亂中救了鄰居一命，也看清羅馬統治的殘酷。" },
+          { label: "撿起石塊加入抗議群眾，結果被打得頭破血流", addFlag: "zealot", eff: { health: -20, honor: 8, world: 10 }, log: "你僥倖逃出，身上留下永不磨滅的傷疤。" },
+          { label: "遠遠避開衝突區，提醒自己專心過好眼前的日子", eff: { world: 8, cash: 0.4 }, log: "你平安無事，但城裡的哀號聲久久不散。" }
+        ]
+      },
+      {
+        id: "ev_disaster_locust_drought", minAge: 14, maxAge: 85, repeatable: true, cooldown: 14,
+        ref: "天災 · 約珥書式的蝗災與乾旱", title: "遮天蔽日的蝗災與井水枯竭",
+        desc: "酷熱的東風帶來鋪天蓋地的蝗蟲，一夜之間啃光了橄欖樹與麥田，村裡的井水也見底了！",
+        choices: [
+          { label: "在聖殿或會堂禁食禱告，並與鄰居平分僅存的清水", eff: { health: -8, faith: 18, honor: 16, cash: -1.0 }, log: "患難中的彼此分擔，讓全村一起撐過了旱季。" },
+          { label: "花高價從外地商隊買進進口穀物與水囊（花費 2.5 D）", reqMinCash: 2.5, eff: { cash: -2.5, health: 6, world: 6 }, log: "積蓄救了你一命，不至於在旱災中餓倒。" },
+          { label: "靠吃野草與樹根硬撐，體力嚴重透支", eff: { health: -18, cash: -0.3 }, log: "這場天災讓你元氣大傷，好幾年才緩過來。" }
+        ]
+      },
+      {
+        id: "ev_disaster_earthquake", minAge: 12, maxAge: 85, repeatable: true, cooldown: 18,
+        ref: "天災 · 約旦河斷層大地震", title: "深夜地動山搖！房屋倒塌危機",
+        desc: "黎明前大地劇烈震動，土牆龜裂、屋樑倒塌，鄰居家傳來孩童的哭喊與石塊滾落聲！",
+        choices: [
+          { label: "不顧餘震衝進鄰居瓦礫堆搶救受困孩童", eff: { health: -12, honor: 22, faith: 14 }, log: "你滿手鮮血地救出了兩名孩子，全村將你視為恩人。" },
+          { label: "優先搶救家中銀錢與糧袋後逃到空地", eff: { cash: 1.0, world: 10, honor: -8 }, log: "你保住了財物，但鄰居看你的眼神有些複雜。" },
+          { label: "抱著家人逃往郊外禱告守望直到天亮", eff: { health: -4, faith: 10, cash: -1.0 }, log: "家園半毀，所幸全家人都平安活了下來。" }
+        ]
+      },
+      {
+        id: "ev_hist_caligula_statue", minAge: 16, maxAge: 82, reqMinYearAD: 39, reqMaxYearAD: 42,
+        ref: "公元 40 年羅馬危機", title: "加利古拉皇帝強立聖殿雕像危機",
+        desc: "瘋狂的羅馬皇帝加利古拉下令把自己的巨型金像放進耶路撒冷聖殿！數萬猶太農民發起大罷耕，在提比哩亞跪地請願寧死不從！",
+        choices: [
+          { label: "放下農活與生意，加入數萬同胞的和平請願行列", eff: { cash: -1.5, faith: 20, honor: 18 }, log: "神垂聽了禱告——不久傳來皇帝遇刺身亡的消息，聖殿逃過一劫！" },
+          { label: "趁大家罷耕時繼續暗中做買賣，結果遭同胞排擠", eff: { cash: 2.5, honor: -20, world: 15 }, log: "你賺了點錢，卻被鄉親罵作背叛神家的冷血之徒。" },
+          { label: "在家中迫切為耶路撒冷求平安，照顧罷耕者的老小", eff: { cash: -0.8, faith: 15, honor: 12 }, log: "危機解除後，鄰里都感謝你在後方默默撐住大家。" }
+        ]
+      },
+      {
+        id: "ev_hist_jerusalem_council", minAge: 18, maxAge: 84, reqMinYearAD: 49, reqCalled: "followed",
+        ref: "公元 49 年 · 使徒行傳 15", title: "耶路撒冷大公會議的真理辯論",
+        desc: "教會內部爆發激烈爭論：外邦人信主後是否必須受割禮、守摩西律法？彼得、雅各與保羅正齊聚商議。",
+        choices: [
+          { label: "支持雅各與彼得的決議：不把難負的軛加在外邦弟兄身上", eff: { faith: 20, honor: 14, purity: -10 }, log: "恩典的大門向列國敞開，教會迎來了合一與增長。" },
+          { label: "仍勸身邊的猶太信徒繼續謹守祖宗潔淨條例", eff: { faith: 10, purity: 20, honor: 10 }, log: "你在猶太基督徒社群中維繫了傳統的敬虔見證。" },
+          { label: "主動擔任送信使者，把會議公函送往安提阿與敘利亞", eff: { health: -6, faith: 18, honor: 16 }, log: "你的腳蹤把平安的書信帶給了遠方的外邦教會。" }
+        ]
+      },
+      {
+        id: "ev_hist_claudius_expulsion", minAge: 18, maxAge: 84, reqMinYearAD: 49, reqMaxYearAD: 54,
+        ref: "公元 49 年羅馬歷史 · 使徒行傳 18:2", title: "革老丟驅逐令與羅馬流亡客",
+        desc: "羅馬皇帝革老丟下令把猶太人全數逐出羅馬城！一批批身無分文的同胞與織帳棚匠人搭船逃回猶太地與東地中海。",
+        choices: [
+          { label: "敞開家門接待流亡者，從他們口中聽見羅馬城裡的福音", eff: { cash: -1.5, faith: 18, honor: 16 }, log: "雖然多張嘴吃飯，但遠方弟兄的見證極大地鼓舞了你。" },
+          { label: "與逃難來的織帳棚工匠合夥做小生意，互利共生", eff: { cash: 2.2, honor: 12, faith: 8 }, log: "你們靠著誠實的手藝在動盪年代站穩了腳跟。" },
+          { label: "擔心羅馬官府追查，拒絕收留外地來的猶太難民", eff: { world: 12, honor: -12, faith: -10 }, log: "你保住了自家安寧，夜裡卻聽見難民在城門外歎息。" }
+        ]
+      },
+      {
+        id: "ev_hist_felix_riots", minAge: 18, maxAge: 84, reqMinYearAD: 55, reqMaxYearAD: 61,
+        ref: "公元 55–60 年歷史 · 使徒行傳 21:38", title: "橄欖山暴動與羅馬鐵騎鎮壓",
+        desc: "一名自稱先知的狂熱領袖聚集數千人登上橄欖山，宣稱耶路撒冷城牆會自動倒塌。羅馬巡撫腓力斯派重騎兵衝鋒血洗現場！",
+        choices: [
+          { label: "看穿假彌賽亞的狂熱，緊守家門並祈求真平安", eff: { faith: 14, health: 4, world: -5 }, log: "你沒有被虛假的民族狂熱捲走，平靜地保護了家人。" },
+          { label: "在城門口替逃回來的傷患包紮傷口、供水止血", eff: { cash: -1.0, health: -6, honor: 18, faith: 12 }, log: "不分立場的憐憫，讓你贏得了整條街的敬意。" },
+          { label: "趁全城戒嚴物資短缺，高價拋售囤積的油與麵粉", eff: { cash: 3.5, world: 20, honor: -18 }, log: "戰亂財讓你賺得盆滿缽滿，卻失去人心。" }
+        ]
+      },
+      {
+        id: "ev_hist_nero_persecution", minAge: 20, maxAge: 88, reqMinYearAD: 64,
+        ref: "公元 64 年羅馬大逼迫", title: "尼祿焚城嫁禍與帝國大搜捕",
+        desc: "羅馬城發生大火，皇帝尼祿把罪名全部推到「基督徒」身上！連猶太地的羅馬駐軍與親羅馬勢力也開始嚴厲盤查信徒。",
+        choices: [
+          { label: "絕不否認主名，即使面對抄家與監禁仍堅守聚會", eff: { cash: -2.5, health: -15, faith: 28, honor: 15 }, log: "在帝國最黑暗的長夜裡，你的信心如精金般閃耀。" },
+          { label: "轉入地下家庭聚會，靠家族掩護照顧彼此", reqMinFocusYears: { family: 2 }, eff: { faith: 16, honor: 10, health: 4 }, log: "多年經營的家族關係在逼迫中成了最堅固的遮蔽。" },
+          { label: "寫下效忠羅馬的聲明並向官府檢舉可疑分子", eff: { cash: 2.0, world: 22, faith: -30, honor: -20 }, log: "你換來了官府的賞金與安全，但餘生再也無法直視鏡中的自己。" }
+        ]
+      },
+      {
+        id: "ev_hist_galilee_fall_67", minAge: 20, maxAge: 88, reqMinYearAD: 67, reqMaxYearAD: 69,
+        ref: "公元 67 年猶太戰爭", title: "維斯帕先軍團橫掃加利利",
+        desc: "羅馬名將維斯帕先率六萬大軍登陸！加利利各城接連陷落，難民潮湧向南方，田園化為焦土。",
+        choices: [
+          { label: "靠多年家族宗族互相照應，結隊向約旦河東撤離", reqMinFocusYears: { family: 3 }, addFlag: "pella_refugee", eff: { health: 8, honor: 16, cash: -1.5 }, log: "家族同心協力渡過約旦河，保全了大多數親人的性命。" },
+          { label: "把家裡僅存的驢子與乾糧分給走不動的孤兒寡婦", eff: { cash: -2.0, faith: 20, honor: 22, health: -8 }, log: "戰火無情，你的善行卻成了難民路上的一盞明燈。" },
+          { label: "躲進地窖守著家產不肯走，在砲火與飢餓中煎熬", eff: { health: -22, cash: 0.5 }, log: "雖然保住幾枚舊幣，你的身體卻被戰亂徹底拖垮。" }
+        ]
+      },
+      {
+        id: "ev_post_elder_mentoring", minAge: 55, maxAge: 88, reqMinYearAD: 55, reqCalled: "followed",
+        ref: "使徒時代晚年", title: "向下一代講述那位拿撒勒人的面容",
+        desc: "當年見過耶穌的人大多已不在人世。一群未曾見過主面的年輕信徒圍坐在你身邊，懇求你講述主當年的話語與神蹟。",
+        choices: [
+          { label: "含淚重述你在大時代中遇見主的經過與教導", addFlag: "elder_pillar", eff: { faith: 22, honor: 20 }, log: "「那沒有看見就信的有福了！」見證的火炬交到了下一代手中。" },
+          { label: "把口述經歷口授給年輕文士記錄下來流傳", eff: { faith: 18, honor: 18, cash: -0.5 }, log: "你的見證被抄寫在羊皮紙上，陪伴更多教會度過逼迫。" }
+        ]
+      },
+      {
+        id: "ev_post_secret_martyr_aid", minAge: 38, maxAge: 88, reqMinYearAD: 55, reqCalled: "secret",
+        ref: "暗中門徒的晚年", title: "戰亂中冒死掩護被通緝的信徒",
+        desc: "尼祿逼迫與猶太戰亂交織之際，幾名被羅馬官府通緝的初代教會領袖敲響了你的後門。",
+        choices: [
+          { label: "打開密室藏匿他們並提供假通行文書，身分正式曝光", addFlag: "disciple", eff: { cash: -2.5, faith: 26, world: -18, honor: 10 }, log: "暗中守望半輩子後，你終於在最後關頭挺身而出！" },
+          { label: "給他們銀錢與地圖指引逃往安提阿，自己繼續留下潛伏", eff: { cash: -2.0, faith: 12, honor: 10 }, log: "你用自己的影響力默默護送了教會的火種離開。" },
+          { label: "害怕連累家人，只能隔著門請他們快走", eff: { faith: -15, world: 10 }, log: "門外腳步聲遠去後，你坐在黑暗中久久不能自己。" }
+        ]
+      }
+    ];
+
+    let sim = null;
+    let timerId = null;
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+    function makeAvatarSVG(char) {
+      const bg = char.region.color;
+      const shirt = char.arch.shirt;
+      return `<svg class="w-11 h-11 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="16" height="16" fill="${bg}"/>
+        <rect x="5" y="3" width="6" height="5" fill="#fde68a"/>
+        <rect x="5" y="2" width="6" height="2" fill="#451a03"/>
+        <rect x="6" y="5" width="1" height="1" fill="#1e1b4b"/>
+        <rect x="9" y="5" width="1" height="1" fill="#1e1b4b"/>
+        <rect x="3" y="8" width="10" height="7" fill="${shirt}"/>
+        <rect x="6" y="8" width="4" height="3" fill="#fef3c7"/>
+      </svg>`;
     }
 
-    function startGame(prof) {
-      state = {
-        prof: prof,
-        totalDays: 1,
-        week: 1,
-        dayOfWeek: 0,
-        cash: prof.starting_cash_d,
-        stamina: 100,
+    function loadCompendium() {
+      try { return JSON.parse(localStorage.getItem("nt240_compendium_v3") || "{}"); }
+      catch (_) { return {}; }
+    }
+    function determineEpitaph(status) {
+      if (sim.age < 15) return { title: "早夭的無名孩童", note: "在第一世紀嚴苛的童年疫病中早早安息。" };
+      if (sim.flags.has("pella_refugee") && status === "followed") return { title: "逃往佩拉的守望者", note: "牢記主的預言，在耶路撒冷毀滅前帶領家人逃往河東。" };
+      if (status === "followed" && sim.flags.has("elder_pillar")) return { title: "初代教會的屬靈柱石", note: "把親眼所見的復活見證與經卷忠心傳給下一代。" };
+      if (status === "followed" && sim.cash < 1.0 && sim.honor >= 60) return { title: "傾囊相助的忠心執事", note: "雖兩袖清風，卻在饑荒與逼迫中餵飽了無數寡婦與弟兄。" };
+      if (status === "followed") return { title: "堅守到最後的見證人", note: "無論遭遇逼迫或戰火，始終跟隨拿撒勒人到底。" };
+      if (status === "secret" && sim.flags.has("disciple")) return { title: "破繭而出的暗夜門徒", note: "在晚年最危險的關頭不再隱藏，公開站出來護衛弟兄。" };
+      if (status === "secret") return { title: "體制內的尼哥底母", note: "一生留在原有位置上，在暗處為信仰群體點亮一盞微燈。" };
+      if (sim.flags.has("zealot") && sim.yearAD >= 66) return { title: "抗爭到底的奮銳烈士", note: "在羅馬軍團的鐵蹄與聖殿烽火中堅守家國立場至死。" };
+      if (sim.cash >= 10 && sim.world >= 70) return { title: "富甲一方卻孤影隨行的商賈", note: "積攢了滿倉銀幣與田產，卻偶爾想起當年錯過的呼召。" };
+      if (sim.focusYears.family >= 6 && sim.honor >= 65) return { title: "亂世保全宗族的長老", note: "一生用心經營家室，成為子孫與鄰里最穩固的依靠。" };
+      if (sim.flags.has("debt_bonded")) return { title: "負重前行的第一世紀小民", note: "在羅馬重稅與債務壓迫下咬牙走完艱辛的一生。" };
+      return { title: "走過猶太古道的平凡旅人", note: "在第一世紀的陽光、市集與歷史洪流中度過獨一無二的一生。" };
+    }
+
+    function saveCompendiumResult(charId, status, epitaphTitle) {
+      const comp = loadCompendium();
+      const rank = { followed: 3, secret: 2, declined: 1 };
+      const prev = comp[charId];
+      const prevStatus = typeof prev === "string" ? prev : prev?.status;
+      if ((rank[status] || 0) >= (rank[prevStatus] || 0)) {
+        comp[charId] = { status, epitaph: epitaphTitle };
+      }
+      try { localStorage.setItem("nt240_compendium_v3", JSON.stringify(comp)); } catch (_) {}
+      updateCompendiumCounter();
+    }
+    function updateCompendiumCounter() {
+      const comp = loadCompendium();
+      document.getElementById("comp-progress").textContent = `${Object.keys(comp).length}/240`;
+    }
+
+    function startCharacter(char) {
+      if (timerId) clearInterval(timerId);
+      // Varied birth year (-12 BC to +15 AD) -> Jesus ministry (AD 28-33) hits at a different age for every life!
+      const birthYearAD = -12 + Math.floor(Math.random() * 28); // -12 to +15
+      const startAge = 0;
+      const targetMaxAge = 48 + Math.floor(Math.random() * 42); // Natural lifespan variance 48..89
+
+      sim = {
+        char,
+        birthYearAD,
+        age: startAge,
+        yearAD: birthYearAD,
+        targetMaxAge,
+        cash: char.startCash,
+        health: char.startHealth,
+        world: char.startWorld,
+        faith: char.startFaith,
+        honor: char.startHonor,
         purity: 100,
-        honor: prof.starting_honor,
-        faith: 0,
-        weekGross: 0,
-        seenEvents: new Set(),
-        logs: [],
-        phase: "action"
+        illness: false,
+        focus: "work",
+        focusYears: { work: 0, faith: 0, health: 0, family: 0 },
+        speed: 2,
+        paused: false,
+        tickProgress: 0,
+        pendingEvent: null,
+        encounteredJesus: false,
+        callingChoice: null,
+        finished: false,
+        flags: new Set(),
+        usedEvents: new Set(),
+        eventLastYear: {},
+        logs: []
       };
-      addLog(`你以「${prof.name}」的身分開始了加利利與猶太地的像素人生。`, "info");
+      const yrText = birthYearAD <= 0 ? `主前 ${Math.abs(birthYearAD) + 1} 年` : `主後 ${birthYearAD} 年`;
+      addLog(`你於${yrText}在「${char.region.name}」誕生，成為【${char.code} ${char.title}】（${char.bg.name}）。`, "good");
       document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-compendium").classList.add("hidden");
       document.getElementById("screen-game").classList.remove("hidden");
       document.getElementById("screen-game").classList.add("flex");
-      document.getElementById("btn-reset").classList.remove("hidden");
+      document.getElementById("btn-leave").classList.remove("hidden");
+      renderFocusButtons();
+      updateSpeedButtons();
       renderAll();
+      scheduleTick();
     }
 
     function addLog(text, type = "normal") {
-      state.logs.unshift({ day: `W${state.week} ${DAY_NAMES[state.dayOfWeek].slice(0, 2)}`, text, type });
-      if (state.logs.length > 40) state.logs.pop();
+      sim.logs.unshift({ age: sim.age, text, type });
+      if (sim.logs.length > 95) sim.logs.pop();
     }
 
-    function getEfficiency() {
-      if (state.stamina >= 60) return 1.0;
-      if (state.stamina >= 30) return 0.8;
-      return 0.5;
+    function renderFocusButtons() {
+      const wrap = document.getElementById("focus-buttons");
+      wrap.innerHTML = "";
+      FOCUSES.forEach(f => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = sim.focus === f.id;
+        btn.className = `pixel-btn px-2.5 py-1.5 text-xs font-bold ${active ? `${f.color} text-[#2f261e]` : "bg-[#fcfaf5] text-[#6b5b47]"}`;
+        btn.textContent = active ? `★ ${f.label} (${sim.focusYears[f.id]}年)` : `${f.label} (${sim.focusYears[f.id]})`;
+        btn.addEventListener("click", () => {
+          sim.focus = f.id;
+          document.getElementById("focus-effect-desc").textContent = `目前：${f.desc}`;
+          renderFocusButtons();
+        });
+        wrap.appendChild(btn);
+      });
     }
 
-    function getPurityMultiplier() {
-      if (state.prof.purity_immune) return 1.0;
-      if (state.purity >= 80) return 1.0;
-      if (state.purity >= 40) return 0.85;
-      return 0.30;
+    function updateSpeedButtons() {
+      document.querySelectorAll(".speed-btn").forEach(b => {
+        const sp = parseInt(b.dataset.speed, 10);
+        b.className = `speed-btn pixel-btn px-2.5 py-1 text-xs font-bold ${sp === sim.speed ? "bg-[#d97706] text-white" : "bg-[#fcfaf5] text-[#2f261e]"}`;
+      });
+      const pBtn = document.getElementById("btn-pause");
+      pBtn.textContent = sim.paused ? "▶ 繼續" : "❚❚ 暫停";
+      pBtn.className = `pixel-btn px-3 py-1 text-xs font-bold ${sim.paused ? "bg-[#65a30d] text-white" : "bg-[#e6decb] text-[#2f261e]"}`;
     }
 
-    function getPurityLabel() {
-      if (state.purity >= 80) return { text: "潔淨 (Tahor)", cls: "text-[#166534]", bar: "#0284c7" };
-      if (state.purity >= 40) return { text: "輕度不潔 (85%)", cls: "text-[#b45309]", bar: "#f59e0b" };
-      return { text: "重度隔離 (30%)", cls: "text-[#dc2626]", bar: "#ef4444" };
+    function scheduleTick() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (!sim || sim.finished || sim.paused || sim.pendingEvent) return;
+        const stepMs = 50;
+        const yearDuration = Math.max(250, Math.round(2000 / sim.speed));
+        sim.tickProgress = (sim.tickProgress || 0) + (stepMs / yearDuration) * 100;
+        const bar = document.getElementById("year-progress-bar");
+        if (bar) bar.style.width = `${Math.min(100, sim.tickProgress)}%`;
+        if (sim.tickProgress >= 100) {
+          sim.tickProgress = 0;
+          if (bar) bar.style.width = "0%";
+          stepOneYear();
+        }
+      }, 50);
+    }
+
+    function generateRoutineYearLog() {
+      const a = sim.age;
+      if (a <= 5) return `在${sim.char.region.name}度過幼年，跟著家人認識街坊與安息日的歌聲。`;
+      if (a <= 12) return `在會堂與村巷間成長，開始幫忙家裡搬運水罐與打雜。`;
+      const f = sim.focus;
+      if (f === "work") return `今年專心${sim.char.arch.name}的勞作，累積了微薄第納爾，身體略感疲憊。`;
+      if (f === "faith") return `今年常在安息日讀經祈禱，對以色列盼望的彌賽亞有更深體會。`;
+      if (f === "health") return `今年注重休養與浸禮潔淨，身體與禮儀狀態維持平穩。`;
+      return `今年用心經營家族與鄰里關係，在節期中與親友彼此守望。`;
+    }
+
+    function stepOneYear() {
+      if (!sim || sim.finished || sim.pendingEvent) return;
+      sim.age += 1;
+      sim.yearAD += 1;
+
+      // Focus effects, Dual Taxes (Roman + Temple), Purity Resistance & Cumulative Risks
+      sim.focusYears[sim.focus] = (sim.focusYears[sim.focus] || 0) + 1;
+      if (sim.age >= 12) {
+        if (sim.focus === "work") {
+          const netGain = sim.char.arch.wage * 0.65 - 0.35; // Gross minus Roman & Temple taxes
+          sim.cash += netGain;
+          sim.world = clamp(sim.world + 2, 0, 100);
+          const fatigue = sim.focusYears.work >= 6 ? 3 : 2; // Overwork risk!
+          sim.health = clamp(sim.health - fatigue, 5, 100);
+          sim.purity = clamp(sim.purity - 4, 0, 100);
+        } else if (sim.focus === "faith") {
+          sim.faith = clamp(sim.faith + 4, 0, 100);
+          sim.world = clamp(sim.world - 1, 0, 100);
+          sim.cash -= 0.18; // Synagogue/Temple tithe & offering
+        } else if (sim.focus === "health") {
+          sim.health = clamp(sim.health + 5, 5, 100);
+          sim.purity = clamp(sim.purity + 20, 0, 100);
+          sim.cash -= 0.25; // Mikveh & rest cost
+        } else if (sim.focus === "family") {
+          sim.honor = clamp(sim.honor + 4, 0, 100);
+          sim.faith = clamp(sim.faith + 1, 0, 100);
+          sim.cash -= 0.15; // Hospitality & household expenses
+        }
+        if (sim.purity < 35) {
+          sim.honor = clamp(sim.honor - 2, 0, 100);
+        }
+        sim.cash = Math.max(-5.0, sim.cash);
+      }
+
+      if (sim.age > 50) sim.health = clamp(sim.health - (sim.age > 70 ? 4 : 2), 0, 100);
+
+      // Variable lifespan & mortality check
+      const infantRisk = sim.age <= 4 ? 0.018 : 0;
+      const elderRisk = sim.age >= sim.targetMaxAge ? 0.35 : 0;
+      const sickRisk = sim.health <= 8 ? 0.75 : 0;
+      if (Math.random() < (infantRisk + elderRisk + sickRisk) || sim.health <= 0 || sim.age >= 92) {
+        finishNaturalLife();
+        return;
+      }
+
+      // Encounter Jesus tied to historical AD 28-31 (happens at whatever age this character is then!)
+      if (!sim.encounteredJesus && sim.yearAD >= 28 && (Math.random() < 0.55 || sim.yearAD >= 31)) {
+        sim.encounteredJesus = true;
+        triggerRegionalJesusEncounter();
+        return;
+      }
+
+      // Ultimate Calling tied to AD 33 (or shortly after encountering Jesus) — life continues afterward!
+      if (sim.encounteredJesus && !sim.callingChoice && sim.yearAD >= 33) {
+        triggerUltimateCalling();
+        return;
+      }
+
+      // Check eligible events (including focus-triggered, post-AD33 Acts era, & repeatable life events)
+      const candidates = EVENT_POOL.filter(e => {
+        if (e.repeatable) {
+          const last = sim.eventLastYear[e.id];
+          if (last !== undefined && (sim.yearAD - last) < (e.cooldown || 10)) return false;
+        } else {
+          if (sim.usedEvents.has(e.id)) return false;
+        }
+        if (sim.age < e.minAge || sim.age > e.maxAge) return false;
+        if (e.reqFlag && !sim.flags.has(e.reqFlag)) return false;
+        if (e.reqCalled && sim.callingChoice !== e.reqCalled) return false;
+        if (e.reqMinYearAD && sim.yearAD < e.reqMinYearAD) return false;
+        if (e.reqMaxYearAD && sim.yearAD > e.reqMaxYearAD) return false;
+        if (e.reqArchs && !e.reqArchs.includes(sim.char.arch.id)) return false;
+        if (e.reqMaxCash !== undefined && sim.cash > e.reqMaxCash) return false;
+        if (e.reqMaxPurity !== undefined && sim.purity > e.reqMaxPurity) return false;
+        if (e.reqFocusYears) {
+          for (const [k, v] of Object.entries(e.reqFocusYears)) {
+            if ((sim.focusYears[k] || 0) < v) return false;
+          }
+        }
+        return true;
+      });
+
+      if (candidates.length > 0 && Math.random() < 0.65) {
+        const special = candidates.filter(c => c.reqFlag || c.reqCalled || c.reqFocusYears || !c.repeatable);
+        const pool = special.length > 0 ? special : candidates;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        if (picked.repeatable) {
+          sim.eventLastYear[picked.id] = sim.yearAD;
+        } else {
+          sim.usedEvents.add(picked.id);
+        }
+        sim.pendingEvent = { badge: picked.reqFlag || picked.reqCalled ? "★ 支線事件" : "人生遭遇", ref: picked.ref, title: picked.title, desc: picked.desc, choices: picked.choices };
+        renderEventCard(sim.pendingEvent);
+        renderAll();
+        return;
+      }
+
+      // Guarantee EVERY single age writes an entry in 生命見證與支線紀錄!
+      addLog(generateRoutineYearLog(), "normal");
+      renderFocusButtons();
+      renderAll();
+    }
+
+    function triggerRegionalJesusEncounter() {
+      const reg = sim.char.region;
+      sim.pendingEvent = {
+        badge: `✝ 主後 ${sim.yearAD} 年 · ${reg.name}遇見耶穌`,
+        ref: reg.encounterRef,
+        title: `${reg.encounterTitle}（你此刻 ${sim.age} 歲）`,
+        desc: `${reg.encounterDesc} 身為「${sim.char.title}」，你此刻會如何回應這次相遇？`,
+        choices: [
+          { label: "擠上前去傾聽，向他敞開內心的重擔", addFlag: "seeker", eff: { faith: 22, purity: 35, world: -10 }, log: `主後 ${sim.yearAD} 年，${sim.age} 歲的你在${reg.name}親近了耶穌，內心深受震撼。` },
+          { label: "站在人群外圍冷靜觀察，評估政治與經濟局勢", eff: { world: 10, faith: 5, honor: 4 }, log: `${sim.age} 歲的你在遠處觀望著耶穌的一舉一動。` },
+          { label: "認為他擾亂了本地秩序與生意，不悅地轉身離開", eff: { world: 15, faith: -10, cash: 0.8 }, log: `${sim.age} 歲的你選擇遠離人群，繼續守著自己的營生。` }
+        ]
+      };
+      renderEventCard(sim.pendingEvent);
+      renderAll();
+    }
+
+    function triggerUltimateCalling() {
+      sim.pendingEvent = {
+        badge: `✝ 主後 ${sim.yearAD} 年 · 終極抉擇`,
+        ref: "馬太福音 16:24 / 約翰福音 21",
+        title: `你 ${sim.age} 歲了——是否要跟隨主？`,
+        desc: `主後 33 年，耶路撒冷經歷了十字架與復活的震撼。無論你今天如何選擇，你的人生都還會繼續走下去，只是將開啟截然不同的後半生：`,
+        choices: [
+          { label: "✝ 全心跟隨主！撇下舊網進入使徒時代的見證之路", isCalling: "followed", addFlag: "disciple", eff: { faith: 25, world: -25 }, log: `【終極抉擇】${sim.age} 歲這年，你選擇全心跟隨主！` },
+          { label: "◆ 暗中作門徒，留在原本的職位上私下協助弟兄", isCalling: "secret", addFlag: "secret_disciple", eff: { faith: 10, honor: 5 }, log: `【終極抉擇】${sim.age} 歲這年，你選擇暗中作門徒。` },
+          { label: "○ 不跟隨了，我要留在熟悉的世界裡專心經營此生", isCalling: "declined", addFlag: "worldly", eff: { world: 20, cash: 1.5, faith: -15 }, log: `【終極抉擇】${sim.age} 歲這年，你選擇回到原本的世俗生活。` }
+        ]
+      };
+      renderEventCard(sim.pendingEvent);
+      renderAll();
+    }
+
+    function renderEventCard(evt) {
+      document.getElementById("evt-badge").textContent = evt.badge;
+      document.getElementById("evt-ref").textContent = evt.ref;
+      document.getElementById("evt-title").textContent = evt.title;
+      document.getElementById("evt-desc").textContent = evt.desc;
+      const box = document.getElementById("evt-choices");
+      box.innerHTML = "";
+      evt.choices.forEach((c, idx) => {
+        let lockedReason = "";
+        if (c.reqMinCash !== undefined && sim.cash < c.reqMinCash) lockedReason = `需 ${c.reqMinCash.toFixed(1)} D`;
+        else if (c.reqMinPurity !== undefined && sim.purity < c.reqMinPurity) lockedReason = `需潔淨度 ${c.reqMinPurity}+`;
+        else if (c.reqMinFaith !== undefined && sim.faith < c.reqMinFaith) lockedReason = `需信心 ${c.reqMinFaith}+`;
+        else if (c.reqMinFocusYears) {
+          for (const [k, v] of Object.entries(c.reqMinFocusYears)) {
+            if ((sim.focusYears[k] || 0) < v) lockedReason = `需累積相關生活重心 ${v} 年`;
+          }
+        }
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        if (lockedReason) {
+          btn.disabled = true;
+          btn.className = "pixel-btn p-3 text-left bg-[#e6decb] opacity-60 cursor-not-allowed";
+          btn.innerHTML = `<div class="text-sm font-bold text-[#57493a]">🔒 ${c.label} <span class="text-xs text-[#991b1b]">(${lockedReason})</span></div>`;
+        } else {
+          const bg = idx === 0 ? "bg-[#f4eee1]" : idx === 1 ? "bg-[#ecfccb]" : "bg-[#fcfaf5]";
+          btn.className = `pixel-btn p-3 text-left ${bg}`;
+          btn.innerHTML = `<div class="text-sm font-bold text-[#2f261e]">▶ ${c.label}</div>`;
+          btn.addEventListener("click", () => {
+            if (c.isCalling) sim.callingChoice = c.isCalling;
+            if (c.addFlag) sim.flags.add(c.addFlag);
+            const e = c.eff || {};
+            sim.cash = Math.max(-5.0, sim.cash + (e.cash || 0));
+          sim.health = clamp(sim.health + (e.health || 0), 0, 100);
+          sim.world = clamp(sim.world + (e.world || 0), 0, 100);
+          sim.faith = clamp(sim.faith + (e.faith || 0), 0, 100);
+          sim.honor = clamp(sim.honor + (e.honor || 0), 0, 100);
+          sim.purity = clamp(sim.purity + (e.purity || 0), 0, 100);
+          addLog(`【${evt.title}】${c.log}`, c.isCalling ? "good" : "event");
+            sim.pendingEvent = null;
+            renderFocusButtons();
+            renderAll();
+          });
+        }
+        box.appendChild(btn);
+      });
+    }
+
+    function finishNaturalLife() {
+      sim.finished = true;
+      sim.pendingEvent = null;
+      if (timerId) clearInterval(timerId);
+      const status = sim.flags.has("disciple") || sim.callingChoice === "followed" ? "followed" :
+                     sim.callingChoice === "secret" ? "secret" : "declined";
+      const epitaph = determineEpitaph(status);
+      saveCompendiumResult(sim.char.id, status, epitaph.title);
+
+      addLog(`【終章】於主後 ${sim.yearAD} 年安息離世，享年 ${sim.age} 歲。墓誌銘：「${epitaph.title}」`, "warn");
+
+      const endPanel = document.getElementById("panel-ending");
+      const endBadge = document.getElementById("end-badge");
+      if (status === "followed") {
+        endPanel.className = "pixel-box bg-[#fef9c3] p-6 flex flex-col gap-3";
+        endBadge.textContent = `★ 墓誌銘：${epitaph.title}`;
+        endBadge.className = "pixel-badge px-3 py-1 bg-[#b45309] text-white text-xs font-bold";
+      } else if (status === "secret") {
+        endPanel.className = "pixel-box bg-[#e0f2fe] p-6 flex flex-col gap-3";
+        endBadge.textContent = `◆ 墓誌銘：${epitaph.title}`;
+        endBadge.className = "pixel-badge px-3 py-1 bg-[#334155] text-white text-xs font-bold";
+      } else {
+        endPanel.className = "pixel-box bg-[#e6decb] p-6 flex flex-col gap-3";
+        endBadge.textContent = `○ 墓誌銘：${epitaph.title}`;
+        endBadge.className = "pixel-badge px-3 py-1 bg-[#57493a] text-white text-xs font-bold";
+      }
+
+      document.getElementById("end-title").textContent = `${sim.char.code} ${sim.char.title} · 享年 ${sim.age} 歲`;
+      document.getElementById("end-desc").textContent =
+        `${epitaph.note}（生卒：主${sim.birthYearAD <= 0 ? "前" + (Math.abs(sim.birthYearAD) + 1) : "後" + sim.birthYearAD} 年 — 主後 ${sim.yearAD} 年，已登錄至 240 角色圖鑑。）`;
+      document.getElementById("end-code").textContent = `${sim.char.code} 已登錄圖鑑`;
+      const branchNames = Array.from(sim.flags).map(f => BRANCH_LABELS[f]?.text || f).join("、") || "平凡之路";
+      document.getElementById("end-stats").innerHTML = `
+        <div>出身：${sim.char.sub}</div>
+        <div>走過的支線：${branchNames}</div>
+        <div>重心累積：謀生 ${sim.focusYears.work} 年 · 讀經 ${sim.focusYears.faith} 年 · 休養 ${sim.focusYears.health} 年 · 家室 ${sim.focusYears.family} 年</div>
+      `;
+      renderAll();
     }
 
     function renderAll() {
-      document.getElementById("day-badge").textContent = `第 ${state.week} 週 · ${DAY_NAMES[state.dayOfWeek]}`;
-      document.getElementById("role-title").textContent = state.prof.name;
-      const daysToPassover = Math.max(0, 15 - state.totalDays);
-      document.getElementById("festival-countdown").textContent =
-        daysToPassover > 0
-          ? `距離「逾越節」還有 ${daysToPassover} 天（建議預留 4.50 D）`
-          : "逾越節朝聖期間：物價上漲，羅馬駐軍加強巡邏";
-      document.getElementById("week-gross-badge").textContent = `本週已賺 ${state.weekGross.toFixed(2)} D`;
+      document.getElementById("hud-avatar").innerHTML = makeAvatarSVG(sim.char);
+      document.getElementById("hud-code").textContent = sim.char.code;
+      document.getElementById("hud-title").textContent = sim.char.title;
+      document.getElementById("hud-age").textContent = `${sim.age} 歲`;
+      document.getElementById("hud-year").textContent = sim.yearAD <= 0 ? `主前 ${Math.abs(sim.yearAD) + 1} 年` : `主後 ${sim.yearAD} 年`;
+      document.getElementById("hud-meta").textContent = sim.char.sub;
+      const cashEl = document.getElementById("hud-cash"); cashEl.textContent = sim.cash < 0 ? `${sim.cash.toFixed(2)} D (負債)` : `${sim.cash.toFixed(2)} D`; cashEl.className = sim.cash < 0 ? "font-pixel-en text-lg font-bold text-[#b91c1c]" : "font-pixel-en text-lg font-bold text-[#7c4a21]";
 
-      const cashEl = document.getElementById("stat-cash");
-      cashEl.textContent = `${state.cash.toFixed(2)} D`;
-      cashEl.className = `font-pixel-en text-xl font-bold mt-1 tabular-nums ${state.cash < 0 ? "text-[#dc2626]" : "text-[#1e1b4b]"}`;
-
-      document.getElementById("stat-stamina").textContent = `${state.stamina} / 100`;
-      const barStamina = document.getElementById("bar-stamina");
-      barStamina.style.width = `${state.stamina}%`;
-      barStamina.style.backgroundColor = state.stamina >= 60 ? "#22c55e" : state.stamina >= 30 ? "#f59e0b" : "#ef4444";
-
-      const eff = getEfficiency();
-      const effEl = document.getElementById("stat-stamina-eff");
-      effEl.textContent = `勞動效率 ${Math.round(eff * 100)}%`;
-      effEl.className = `text-[11px] font-bold mt-1 ${eff < 0.8 ? "text-[#dc2626]" : eff < 1 ? "text-[#b45309]" : "text-[#14532d]"}`;
-
-      document.getElementById("stat-purity").textContent = `${state.purity} / 100`;
-      const pInfo = getPurityLabel();
-      const barPurity = document.getElementById("bar-purity");
-      barPurity.style.width = `${state.purity}%`;
-      barPurity.style.backgroundColor = pInfo.bar;
-      const pBadge = document.getElementById("stat-purity-badge");
-      pBadge.textContent = pInfo.text;
-      pBadge.className = `text-[11px] font-bold mt-1 ${pInfo.cls}`;
-
-      document.getElementById("stat-honor").textContent = `${state.honor >= 0 ? "+" : ""}${state.honor}`;
-      document.getElementById("stat-faith").textContent = `靈性 ${state.faith}`;
-      document.getElementById("stat-honor-desc").textContent =
-        state.honor >= 20 ? "會堂與鄰里敬重" : state.honor >= 0 ? "鄰里評價尚可" : "被視為罪人或違規者";
-
-      document.getElementById("panel-action").classList.toggle("hidden", state.phase !== "action");
-      document.getElementById("panel-event").classList.toggle("hidden", state.phase !== "event");
-      document.getElementById("panel-event").classList.toggle("flex", state.phase === "event");
-      document.getElementById("panel-tax").classList.toggle("hidden", state.phase !== "tax");
-      document.getElementById("panel-tax").classList.toggle("flex", state.phase === "tax");
-      document.getElementById("panel-gameover").classList.toggle("hidden", state.phase !== "gameover");
-      document.getElementById("panel-gameover").classList.toggle("flex", state.phase === "gameover");
-
-      if (state.phase === "action") renderActionPanel();
-      renderLogs();
-    }
-
-    function renderActionPanel() {
-      const isSabbath = state.dayOfWeek === 6;
-      const isFriday = state.dayOfWeek === 5;
-      const heading = document.getElementById("action-heading");
-      const sub = document.getElementById("action-sub");
-      const btns = document.getElementById("action-buttons");
-      const rationWrap = document.getElementById("ration-toggle-wrap");
-
-      rationWrap.classList.toggle("hidden", isSabbath);
-      btns.innerHTML = "";
-
-      if (isSabbath) {
-        heading.textContent = "★ 今日是安息日（Shabbat）";
-        sub.textContent = "律法規定安息日不可做工與遠行。你可以守安息日恢復體力，或冒險接黑市工作。";
-        addActionBtn(btns, "謹守安息日", "收入 0 D · 體力 +35 · 榮譽 +5", "bg-[#4ade80] text-[#1e1b4b]", () => {
-          state.stamina = clamp(state.stamina + 35, 0, 100);
-          state.honor = clamp(state.honor + 5, -100, 100);
-          addLog("你謹守安息日，在會堂聽經休息，體力與榮譽皆獲得恢復。", "good");
-          afterActionPhase(true);
-        });
-        const illegalEarn = (state.prof.base_wage_d * 0.7).toFixed(2);
-        addActionBtn(btns, "冒險違規做工", `收入 +${illegalEarn} D · 榮譽 -15 · 潔淨 -25`, "bg-[#fca5a5] text-[#1e1b4b]", () => {
-          const earn = state.prof.base_wage_d * 0.7;
-          state.cash += earn;
-          state.weekGross += earn;
-          state.stamina = clamp(state.stamina - 15, 0, 100);
-          state.honor = clamp(state.honor - 15, -100, 100);
-          state.purity = clamp(state.purity - 25, 0, 100);
-          addLog(`你在安息日私下做工賺得 ${earn.toFixed(2)} D，但遭到鄰里指責並陷入輕度不潔。`, "warn");
-          afterActionPhase(true);
-        });
-      } else {
-        heading.textContent = isFriday ? "▶ 週五預備日（需備雙倍口糧 0.90 D）" : "▶ 今日行程安排";
-        sub.textContent = `預期正常日薪約 ${(state.prof.base_wage_d * getEfficiency() * getPurityMultiplier()).toFixed(2)} D（已計入體力與潔淨修正）。`;
-
-        const expectedEarn = (state.prof.base_wage_d * getEfficiency() * getPurityMultiplier()).toFixed(2);
-        addActionBtn(btns, "正常勞作賺取生計", `預估 +${expectedEarn} D · 體力 -${state.prof.stamina_cost_per_day}`, "bg-[#38bdf8] text-[#1e1b4b]", () => {
-          const earn = state.prof.base_wage_d * getEfficiency() * getPurityMultiplier();
-          state.cash += earn;
-          state.weekGross += earn;
-          state.stamina = clamp(state.stamina - state.prof.stamina_cost_per_day, 0, 100);
-          applyDailyFood(isFriday);
-          addLog(`你辛勤工作了一天，賺得 ${earn.toFixed(2)} D。`, "normal");
-          afterActionPhase(false);
-        });
-
-        addActionBtn(btns, "休養恢復體力", "收入 0 D · 體力 +20", "bg-[#fde047] text-[#1e1b4b]", () => {
-          state.stamina = clamp(state.stamina + 20, 0, 100);
-          applyDailyFood(isFriday);
-          addLog("你留在家中修補衣物並休息，恢復了 20 點體力。", "normal");
-          afterActionPhase(false);
-        });
-
-        if (state.purity < 80 && state.purity >= 40) {
-          addActionBtn(btns, "前往浸禮池（Mikveh）潔淨", "花費 0.10 D · 潔淨度恢復至 100", "bg-[#a7f3d0] text-[#1e1b4b]", () => {
-            state.cash -= 0.10;
-            state.purity = 100;
-            applyDailyFood(isFriday);
-            addLog("你花費 0.10 D 進入浸禮池沐浴並等到日落，恢復了禮儀潔淨。", "good");
-            afterActionPhase(false);
-          });
-        }
-
-        if (state.purity < 40) {
-          addActionBtn(btns, "赴聖殿請祭司潔淨獻祭", "花費 1.50 D · 解除重度隔離", "bg-[#fdba74] text-[#1e1b4b]", () => {
-            state.cash -= 1.50;
-            state.purity = 90;
-            applyDailyFood(isFriday);
-            addLog("你花費 1.50 D 完成祭司檢驗與潔淨獻祭，重獲社群接納。", "good");
-            afterActionPhase(false);
-          });
-        }
-      }
-    }
-
-    function addActionBtn(container, title, subtitle, cls, onClick) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `pixel-btn p-3.5 text-left flex flex-col gap-1 ${cls}`;
-      btn.innerHTML = `<span class="text-sm font-bold">${title}</span><span class="text-xs font-bold opacity-85">${subtitle}</span>`;
-      btn.addEventListener("click", onClick);
-      container.appendChild(btn);
-    }
-
-    function applyDailyFood(isFriday) {
-      const half = document.getElementById("chk-half-ration").checked;
-      let cost = half ? 0.25 : 0.45;
-      if (isFriday) cost *= 2;
-      state.cash -= cost;
-      if (half) {
-        state.stamina = clamp(state.stamina - 15, 0, 100);
-        addLog(`今日減半進食（支出 ${cost.toFixed(2)} D），但因飢餓額外消耗 15 點體力。`, "warn");
-      } else if (isFriday) {
-        addLog(`週五預備安息日雙倍伙食，支出 ${cost.toFixed(2)} D。`, "normal");
-      }
-      document.getElementById("chk-half-ration").checked = false;
-    }
-
-    function afterActionPhase(isSabbathDay) {
-      if (checkGameOver()) return;
-      if (Math.random() < 0.65) {
-        const evt = pickEligibleEvent(isSabbathDay);
-        if (evt) {
-          showEvent(evt);
-          return;
-        }
-      }
-      advanceDay();
-    }
-
-    function pickEligibleEvent(isSabbathDay) {
-      const candidates = gameData.gospel_events.filter(e => {
-        if (state.seenEvents.has(e.id)) return false;
-        const t = e.trigger || {};
-        if (t.is_sabbath && !isSabbathDay) return false;
-        if (!t.is_sabbath && isSabbathDay) return false;
-        if (t.min_day && state.totalDays < t.min_day) return false;
-        if (typeof t.max_cash_d === "number" && state.cash > t.max_cash_d) return false;
-        if (t.professions && !t.professions.includes("all") && !t.professions.includes(state.prof.id)) return false;
-        return true;
+      const branchesEl = document.getElementById("hud-branches");
+      branchesEl.innerHTML = "";
+      sim.flags.forEach(f => {
+        const info = BRANCH_LABELS[f];
+        if (!info) return;
+        const span = document.createElement("span");
+        span.className = `pixel-badge px-2 py-0.5 text-[11px] font-bold ${info.cls}`;
+        span.textContent = info.text;
+        branchesEl.appendChild(span);
       });
-      if (candidates.length === 0) return null;
-      return candidates[Math.floor(Math.random() * candidates.length)];
-    }
 
-    function showEvent(evt) {
-      state.phase = "event";
-      state.seenEvents.add(evt.id);
-      document.getElementById("event-title").textContent = evt.title;
-      document.getElementById("event-ref").textContent = evt.scripture_ref;
-      document.getElementById("event-desc").textContent = evt.description;
-      const choicesEl = document.getElementById("event-choices");
-      choicesEl.innerHTML = "";
-      evt.choices.forEach((c, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const bg = idx === 0 ? "bg-[#bbf7d0]" : "bg-[#e0f2fe]";
-        btn.className = `pixel-btn p-3.5 ${bg} text-left`;
-        const effTags = [];
-        if (c.effects.cash_d) effTags.push(`金錢 ${c.effects.cash_d > 0 ? "+" : ""}${c.effects.cash_d.toFixed(2)} D`);
-        if (c.effects.stamina) effTags.push(`體力 ${c.effects.stamina > 0 ? "+" : ""}${c.effects.stamina}`);
-        if (c.effects.purity) effTags.push(`潔淨 ${c.effects.purity > 0 ? "+" : ""}${c.effects.purity}`);
-        if (c.effects.honor) effTags.push(`榮譽 ${c.effects.honor > 0 ? "+" : ""}${c.effects.honor}`);
-        if (c.effects.faith) effTags.push(`靈性 +${c.effects.faith}`);
-        btn.innerHTML = `
-          <div class="text-sm font-bold text-[#1e1b4b]">▶ ${c.label}</div>
-          <div class="text-xs font-bold text-[#334155] mt-1">${effTags.join(" · ") || "無數值變動"}</div>
-        `;
-        btn.addEventListener("click", () => {
-          state.cash += c.effects.cash_d || 0;
-          state.stamina = clamp(state.stamina + (c.effects.stamina || 0), 0, 100);
-          state.purity = clamp(state.purity + (c.effects.purity || 0), 0, 100);
-          state.honor = clamp(state.honor + (c.effects.honor || 0), -100, 100);
-          state.faith += c.effects.faith || 0;
-          addLog(`【${evt.title}】${c.outcome_text}`, "event");
-          if (checkGameOver()) return;
-          advanceDay();
-        });
-        choicesEl.appendChild(btn);
-      });
-      renderAll();
-    }
+      const pill = document.getElementById("calling-status-pill");
+      if (!sim.callingChoice) { pill.textContent = sim.encounteredJesus ? "曾遇見耶穌" : "人生旅途中"; }
+      else if (sim.callingChoice === "followed") { pill.textContent = "★ 已跟隨主（後半生）"; }
+      else if (sim.callingChoice === "secret") { pill.textContent = "◆ 暗中門徒（後半生）"; }
+      else { pill.textContent = "○ 世俗之路（後半生）"; }
 
-    function advanceDay() {
-      if (state.dayOfWeek === 6) {
-        showTaxSettlement();
-        return;
-      }
-      state.dayOfWeek += 1;
-      state.totalDays += 1;
-      state.phase = "action";
-      renderAll();
-    }
+      const pPill = document.getElementById("hud-purity-pill");
+      if (sim.purity >= 80) { pPill.textContent = "潔淨 (Tahor)"; pPill.className = "pixel-badge px-2.5 py-1 bg-[#e6decb] text-[#2f261e] text-xs font-bold"; }
+      else if (sim.purity >= 40) { pPill.textContent = "輕度不潔"; pPill.className = "pixel-badge px-2.5 py-1 bg-[#fef3c7] text-[#92400e] text-xs font-bold"; }
+      else { pPill.textContent = "重度不潔"; pPill.className = "pixel-badge px-2.5 py-1 bg-[#fee2e2] text-[#991b1b] text-xs font-bold"; }
 
-    function showTaxSettlement() {
-      state.phase = "tax";
-      const romanFixed = 0.35;
-      const romanVar = state.weekGross * state.prof.roman_tax_rate;
-      const romanTotal = romanFixed + romanVar;
-      const templeFixed = 0.04;
-      const tithe = state.weekGross * 0.10;
-      const templeTotal = templeFixed + tithe;
+      document.getElementById("val-health").textContent = sim.health;
+      document.getElementById("bar-health").style.width = `${sim.health}%`;
+      document.getElementById("val-world").textContent = sim.world;
+      document.getElementById("bar-world").style.width = `${sim.world}%`;
+      document.getElementById("val-faith").textContent = sim.faith;
+      document.getElementById("bar-faith").style.width = `${sim.faith}%`;
+      document.getElementById("val-honor").textContent = sim.honor;
+      document.getElementById("bar-honor").style.width = `${sim.honor}%`;
 
-      document.getElementById("tax-breakdown").innerHTML = `
-        <div class="flex justify-between"><span>本週總勞動收入：</span><span class="font-bold">${state.weekGross.toFixed(2)} D</span></div>
-        <div class="flex justify-between text-[#dc2626]"><span>羅馬固定稅 + 關稅 (${Math.round(state.prof.roman_tax_rate * 100)}%)：</span><span class="font-bold">-${romanTotal.toFixed(2)} D</span></div>
-        <div class="flex justify-between text-[#b45309]"><span>聖殿半舍客勒攤提 + 什一奉獻 (10%)：</span><span class="font-bold">-${templeTotal.toFixed(2)} D</span></div>
-      `;
+      document.getElementById("focus-panel").classList.toggle("hidden", sim.finished);
+      document.getElementById("panel-event").classList.toggle("hidden", !sim.pendingEvent || sim.finished);
+      document.getElementById("panel-event").classList.toggle("flex", Boolean(sim.pendingEvent) && !sim.finished);
+      document.getElementById("panel-ending").classList.toggle("hidden", !sim.finished);
 
-      document.getElementById("btn-pay-full-tithe").onclick = () => {
-        state.cash -= (romanTotal + templeTotal);
-        state.honor = clamp(state.honor + 3, -100, 100);
-        addLog(`第 ${state.week} 週結算：繳清羅馬稅 ${romanTotal.toFixed(2)} D 與聖殿奉獻 ${templeTotal.toFixed(2)} D。`, "normal");
-        finishWeek();
-      };
-      document.getElementById("btn-skip-tithe").onclick = () => {
-        state.cash -= (romanTotal + templeFixed);
-        state.honor = clamp(state.honor - 6, -100, 100);
-        addLog(`第 ${state.week} 週結算：僅繳納羅馬稅 ${romanTotal.toFixed(2)} D 與聖殿基本稅，免除什一奉獻（榮譽 -6）。`, "warn");
-        finishWeek();
-      };
-      renderAll();
-    }
-
-    function finishWeek() {
-      if (checkGameOver()) return;
-      state.week += 1;
-      state.dayOfWeek = 0;
-      state.totalDays += 1;
-      state.weekGross = 0;
-      state.phase = "action";
-      renderAll();
-    }
-
-    function checkGameOver() {
-      if (state.cash < -3.0) {
-        triggerGameOver("負債累累，遭到債主變賣田產", `你在第 ${state.week} 週負債達到 ${state.cash.toFixed(2)} D，無力償還羅馬稅與債款。`);
-        return true;
-      }
-      if (state.stamina <= 0) {
-        triggerGameOver("積勞成疾，倒臥在加利利路旁", `你在第 ${state.week} 週體力耗盡，在缺乏醫療的時代失去了工作能力。`);
-        return true;
-      }
-      return false;
-    }
-
-    function triggerGameOver(title, desc) {
-      state.phase = "gameover";
-      document.getElementById("gameover-title").textContent = title;
-      document.getElementById("gameover-desc").textContent = `${desc} 本局累計靈性 ${state.faith}、最終榮譽 ${state.honor}。`;
-      renderAll();
-    }
-
-    function renderLogs() {
       const list = document.getElementById("log-list");
       list.innerHTML = "";
-      state.logs.forEach(item => {
+      sim.logs.forEach(item => {
         const div = document.createElement("div");
-        const borderCls =
-          item.type === "event" ? "border-l-4 border-[#f97316] pl-2.5 bg-[#fef3c7] py-1.5" :
-          item.type === "warn" ? "border-l-4 border-[#ef4444] pl-2.5 bg-[#fee2e2] py-1" :
-          item.type === "good" ? "border-l-4 border-[#22c55e] pl-2.5 bg-[#dcfce7] py-1" :
-          "border-l-4 border-[#38bdf8] pl-2.5 py-1";
-        div.className = borderCls;
-        div.innerHTML = `<span class="font-bold text-[#1e40af] mr-1">[${item.day}]</span><span class="text-[#1e1b4b]">${item.text}</span>`;
+        const bg = item.type === "event" ? "bg-[#f7f2e7] border-l-4 border-[#b45309]" :
+                   item.type === "warn" ? "bg-[#fee2e2] border-l-4 border-[#b91c1c]" :
+                   item.type === "good" ? "bg-[#ecfccb] border-l-4 border-[#4d7c0f]" :
+                   "bg-[#fcfaf5] border-l-4 border-[#c9bca6]";
+        div.className = `p-2 ${bg}`;
+        div.innerHTML = `<span class="font-bold text-[#7c4a21] mr-1">[${item.age}歲]</span><span>${item.text}</span>`;
         list.appendChild(div);
       });
     }
 
-    function resetToStart() {
-      state = null;
+    function openCompendium() {
+      const regFilter = document.getElementById("filter-region").value;
+      const stFilter = document.getElementById("filter-status").value;
+      const comp = loadCompendium();
+      const grid = document.getElementById("compendium-grid");
+      grid.innerHTML = "";
+
+      const getEntry = (raw) => !raw ? { status: "unseen", epitaph: "" } : (typeof raw === "string" ? { status: raw, epitaph: "" } : raw);
+      const filtered = CHARACTERS.filter(c => {
+        if (regFilter !== "all" && c.region.id !== regFilter) return false;
+        const st = getEntry(comp[c.id]).status;
+        if (stFilter !== "all" && st !== stFilter) return false;
+        return true;
+      });
+
+      filtered.forEach(c => {
+        const entry = getEntry(comp[c.id]);
+        const st = entry.status;
+        const badgeHtml = st === "followed"
+          ? `<span class="pixel-badge px-2 py-0.5 bg-[#fef08a] text-[#713f12] text-[11px] font-bold">★ 已跟隨主</span>`
+          : st === "secret"
+          ? `<span class="pixel-badge px-2 py-0.5 bg-[#e0f2fe] text-[#075985] text-[11px] font-bold">◆ 暗中門徒</span>`
+          : st === "declined"
+          ? `<span class="pixel-badge px-2 py-0.5 bg-[#e5e7eb] text-[#374151] text-[11px] font-bold">○ 留在世俗</span>`
+          : `<span class="pixel-badge px-2 py-0.5 bg-[#fcfaf5] text-[#6b5b47] text-[11px] font-bold">？ 未體驗</span>`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pixel-btn p-3 text-left flex items-center gap-3 ${st === "followed" ? "bg-[#f9f4e8]" : "bg-[#fcfaf5]"}`;
+        btn.innerHTML = `
+          ${makeAvatarSVG(c)}
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-pixel-en font-bold text-[#7c4a21]">${c.code}</span>
+              ${badgeHtml}
+            </div>
+            <div class="text-sm font-bold text-[#2f261e] truncate mt-0.5">${c.title}</div>
+            <div class="text-[11px] text-[#57493a] truncate">${c.sub}</div>
+            ${entry.epitaph ? `<div class="text-[10px] font-bold text-[#92400e] truncate mt-0.5">📜 ${entry.epitaph}</div>` : ""}
+          </div>
+        `;
+        btn.addEventListener("click", () => startCharacter(c));
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("screen-start").classList.add("hidden");
+      document.getElementById("screen-game").classList.add("hidden");
+      document.getElementById("screen-compendium").classList.remove("hidden");
+      document.getElementById("screen-compendium").classList.add("flex");
+    }
+
+    document.getElementById("btn-random-start").addEventListener("click", () => {
+      startCharacter(CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]);
+    });
+    document.getElementById("btn-open-compendium-start").addEventListener("click", openCompendium);
+    document.getElementById("btn-compendium").addEventListener("click", openCompendium);
+    document.getElementById("btn-view-comp-end").addEventListener("click", openCompendium);
+    document.getElementById("btn-close-comp").addEventListener("click", () => {
+      document.getElementById("screen-compendium").classList.add("hidden");
+      document.getElementById("screen-compendium").classList.remove("flex");
+      if (sim) {
+        document.getElementById("screen-game").classList.remove("hidden");
+        document.getElementById("screen-game").classList.add("flex");
+      } else {
+        document.getElementById("screen-start").classList.remove("hidden");
+      }
+    });
+    document.getElementById("filter-region").addEventListener("change", openCompendium);
+    document.getElementById("filter-status").addEventListener("change", openCompendium);
+
+    document.getElementById("btn-pause").addEventListener("click", () => {
+      if (!sim) return;
+      sim.paused = !sim.paused;
+      updateSpeedButtons();
+    });
+    document.querySelectorAll(".speed-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        if (!sim) return;
+        sim.speed = parseInt(b.dataset.speed, 10);
+        sim.paused = false;
+        updateSpeedButtons();
+        scheduleTick();
+      });
+    });
+    document.getElementById("btn-next-step").addEventListener("click", stepOneYear);
+    document.getElementById("btn-play-another").addEventListener("click", () => {
+      startCharacter(CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]);
+    });
+    document.getElementById("btn-leave").addEventListener("click", () => {
+      if (timerId) clearInterval(timerId);
+      sim = null;
       document.getElementById("screen-game").classList.add("hidden");
       document.getElementById("screen-game").classList.remove("flex");
       document.getElementById("screen-start").classList.remove("hidden");
-      document.getElementById("btn-reset").classList.add("hidden");
-    }
+      document.getElementById("btn-leave").classList.add("hidden");
+    });
 
-    document.getElementById("btn-reset").addEventListener("click", resetToStart);
-    document.getElementById("btn-restart-final").addEventListener("click", resetToStart);
-
-    window.addEventListener("DOMContentLoaded", loadExternalData);
+    window.addEventListener("DOMContentLoaded", () => {
+      const sel = document.getElementById("filter-region");
+      REGIONS.forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r.id;
+        opt.textContent = `${r.name} (30 角色)`;
+        sel.appendChild(opt);
+      });
+      updateCompendiumCounter();
+    });
   </script>
 </body>
 </html>
