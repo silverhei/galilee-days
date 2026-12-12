@@ -47,9 +47,6 @@
         </div>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
-        <button id="btn-compendium" class="pixel-btn text-xs px-3 py-1.5 bg-[#e6decb] text-[#2f261e] font-bold">
-          📖 角色圖鑑 (<span id="comp-progress">0/240</span>)
-        </button>
         <button id="btn-leave" class="hidden pixel-btn text-xs px-3 py-1.5 bg-[#b91c1c] text-white font-bold">
           結束本局
         </button>
@@ -61,7 +58,7 @@
       <div class="pixel-box bg-[#f7f2e7] p-5 flex flex-col gap-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg sm:text-xl font-bold text-[#2f261e]">走進第一世紀，活出一個人的真實一生</h2>
-          <span class="pixel-badge px-2.5 py-1 bg-[#e4dccb] text-[#2f261e] text-xs font-bold">240 角色 · 隨機壽命與年代</span>
+          <span class="pixel-badge px-2.5 py-1 bg-[#e4dccb] text-[#2f261e] text-xs font-bold">隨機出身 · 隨機壽命與年代</span>
         </div>
         <p class="text-sm text-[#57493a] leading-relaxed">
           每個人出生的年份（主前 12 年至主後 15 年）與壽命都不同：有人十幾歲就遇見拿撒勒人耶穌，有人年過半百才聽聞復活的消息，也有人經歷病痛、醫治抉擇、生離死別與時代戰火。你選擇的<strong>日常生活重心</strong>會逐年累積並改寫命運；無論最終是否跟隨主，人生都會一路走到終老。
@@ -70,9 +67,6 @@
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button id="btn-random-start" class="pixel-btn px-5 py-2.5 bg-[#b45309] text-white text-sm font-bold">
             🎲 隨機抽取一位新約角色出發
-          </button>
-          <button id="btn-open-compendium-start" class="pixel-btn px-4 py-2.5 bg-[#e6decb] text-[#2f261e] text-sm font-bold">
-            📖 瀏覽 240 角色圖鑑並挑選
           </button>
         </div>
       </div>
@@ -193,14 +187,13 @@
           <div id="panel-ending" class="hidden pixel-box p-6 flex-col gap-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <span id="end-badge" class="pixel-badge px-3 py-1 text-xs font-bold">人生終章</span>
-              <span id="end-code" class="pixel-badge px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold font-pixel-en">圖鑑已登錄</span>
+              <span id="end-code" class="pixel-badge px-2.5 py-1 bg-[#fcfaf5] text-[#2f261e] text-xs font-bold font-pixel-en">人生終章</span>
             </div>
             <h3 id="end-title" class="text-2xl font-bold text-[#2f261e]">結局標題</h3>
             <p id="end-desc" class="text-sm text-[#4a3d2f] leading-relaxed"></p>
             <div id="end-stats" class="bg-[#f4eee1] border-2 border-[#3f3327] p-3 text-xs space-y-1"></div>
             <div class="flex flex-wrap gap-2.5 pt-2">
               <button id="btn-play-another" class="pixel-btn px-4 py-2 bg-[#b45309] text-white text-sm font-bold">🎲 抽取下一個角色</button>
-              <button id="btn-view-comp-end" class="pixel-btn px-4 py-2 bg-[#e6decb] text-[#2f261e] text-sm font-bold">📖 查看 240 角色圖鑑</button>
             </div>
           </div>
         </div>
@@ -215,34 +208,6 @@
         </aside>
       </div>
     </main>
-
-    <!-- 240 CHARACTER COMPENDIUM SCREEN -->
-    <section id="screen-compendium" class="hidden flex-col gap-4">
-      <div class="pixel-box bg-[#f4eee1] p-4 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-bold text-[#2f261e]">📖 新約時代 240 角色圖鑑</h2>
-          <p class="text-xs text-[#57493a] mt-1">8 大地域 × 10 種職業階層 × 3 種身世背景（點擊任一角色可直接開始該身分）</p>
-        </div>
-        <button id="btn-close-comp" class="pixel-btn px-3 py-1.5 bg-[#e6decb] text-[#2f261e] text-xs font-bold">返回</button>
-      </div>
-
-      <div class="pixel-box bg-[#fcfaf5] p-3 flex flex-wrap items-center gap-2">
-        <span class="text-xs font-bold text-[#2f261e]">篩選地域：</span>
-        <select id="filter-region" class="border-2 border-[#3f3327] bg-[#f7f2e7] text-xs font-bold p-1.5">
-          <option value="all">全部 8 大地域 (240 角色)</option>
-        </select>
-        <span class="text-xs font-bold text-[#2f261e] ml-2">篩選狀態：</span>
-        <select id="filter-status" class="border-2 border-[#3f3327] bg-[#f7f2e7] text-xs font-bold p-1.5">
-          <option value="all">全部顯示</option>
-          <option value="followed">★ 曾跟隨主</option>
-          <option value="secret">◆ 暗中門徒</option>
-          <option value="declined">○ 留在世俗</option>
-          <option value="unseen">？ 尚未體驗</option>
-        </select>
-      </div>
-
-      <div id="compendium-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-    </section>
   </div>
 
   <script>
@@ -876,10 +841,7 @@
       try { localStorage.setItem("nt240_compendium_v3", JSON.stringify(comp)); } catch (_) {}
       updateCompendiumCounter();
     }
-    function updateCompendiumCounter() {
-      const comp = loadCompendium();
-      document.getElementById("comp-progress").textContent = `${Object.keys(comp).length}/240`;
-    }
+    function updateCompendiumCounter() {}
 
     function startCharacter(char) {
       if (timerId) clearInterval(timerId);
@@ -918,7 +880,6 @@
       const yrText = birthYearAD <= 0 ? `主前 ${Math.abs(birthYearAD) + 1} 年` : `主後 ${birthYearAD} 年`;
       addLog(`你於${yrText}在「${char.region.name}」誕生，成為【${char.code} ${char.title}】（${char.bg.name}）。`, "good");
       document.getElementById("screen-start").classList.add("hidden");
-      document.getElementById("screen-compendium").classList.add("hidden");
       document.getElementById("screen-game").classList.remove("hidden");
       document.getElementById("screen-game").classList.add("flex");
       document.getElementById("btn-leave").classList.remove("hidden");
@@ -1202,8 +1163,8 @@
 
       document.getElementById("end-title").textContent = `${sim.char.code} ${sim.char.title} · 享年 ${sim.age} 歲`;
       document.getElementById("end-desc").textContent =
-        `${epitaph.note}（生卒：主${sim.birthYearAD <= 0 ? "前" + (Math.abs(sim.birthYearAD) + 1) : "後" + sim.birthYearAD} 年 — 主後 ${sim.yearAD} 年，已登錄至 240 角色圖鑑。）`;
-      document.getElementById("end-code").textContent = `${sim.char.code} 已登錄圖鑑`;
+        `${epitaph.note}（生卒：主${sim.birthYearAD <= 0 ? "前" + (Math.abs(sim.birthYearAD) + 1) : "後" + sim.birthYearAD} 年 — 主後 ${sim.yearAD} 年。）`;
+      document.getElementById("end-code").textContent = `${sim.char.code} · 終老一生`;
       const branchNames = Array.from(sim.flags).map(f => BRANCH_LABELS[f]?.text || f).join("、") || "平凡之路";
       document.getElementById("end-stats").innerHTML = `
         <div>出身：${sim.char.sub}</div>
@@ -1272,75 +1233,10 @@
       });
     }
 
-    function openCompendium() {
-      const regFilter = document.getElementById("filter-region").value;
-      const stFilter = document.getElementById("filter-status").value;
-      const comp = loadCompendium();
-      const grid = document.getElementById("compendium-grid");
-      grid.innerHTML = "";
-
-      const getEntry = (raw) => !raw ? { status: "unseen", epitaph: "" } : (typeof raw === "string" ? { status: raw, epitaph: "" } : raw);
-      const filtered = CHARACTERS.filter(c => {
-        if (regFilter !== "all" && c.region.id !== regFilter) return false;
-        const st = getEntry(comp[c.id]).status;
-        if (stFilter !== "all" && st !== stFilter) return false;
-        return true;
-      });
-
-      filtered.forEach(c => {
-        const entry = getEntry(comp[c.id]);
-        const st = entry.status;
-        const badgeHtml = st === "followed"
-          ? `<span class="pixel-badge px-2 py-0.5 bg-[#fef08a] text-[#713f12] text-[11px] font-bold">★ 已跟隨主</span>`
-          : st === "secret"
-          ? `<span class="pixel-badge px-2 py-0.5 bg-[#e0f2fe] text-[#075985] text-[11px] font-bold">◆ 暗中門徒</span>`
-          : st === "declined"
-          ? `<span class="pixel-badge px-2 py-0.5 bg-[#e5e7eb] text-[#374151] text-[11px] font-bold">○ 留在世俗</span>`
-          : `<span class="pixel-badge px-2 py-0.5 bg-[#fcfaf5] text-[#6b5b47] text-[11px] font-bold">？ 未體驗</span>`;
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `pixel-btn p-3 text-left flex items-center gap-3 ${st === "followed" ? "bg-[#f9f4e8]" : "bg-[#fcfaf5]"}`;
-        btn.innerHTML = `
-          ${makeAvatarSVG(c)}
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-pixel-en font-bold text-[#7c4a21]">${c.code}</span>
-              ${badgeHtml}
-            </div>
-            <div class="text-sm font-bold text-[#2f261e] truncate mt-0.5">${c.title}</div>
-            <div class="text-[11px] text-[#57493a] truncate">${c.sub}</div>
-            ${entry.epitaph ? `<div class="text-[10px] font-bold text-[#92400e] truncate mt-0.5">📜 ${entry.epitaph}</div>` : ""}
-          </div>
-        `;
-        btn.addEventListener("click", () => startCharacter(c));
-        grid.appendChild(btn);
-      });
-
-      document.getElementById("screen-start").classList.add("hidden");
-      document.getElementById("screen-game").classList.add("hidden");
-      document.getElementById("screen-compendium").classList.remove("hidden");
-      document.getElementById("screen-compendium").classList.add("flex");
-    }
-
     document.getElementById("btn-random-start").addEventListener("click", () => {
       startCharacter(CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)]);
     });
-    document.getElementById("btn-open-compendium-start").addEventListener("click", openCompendium);
-    document.getElementById("btn-compendium").addEventListener("click", openCompendium);
-    document.getElementById("btn-view-comp-end").addEventListener("click", openCompendium);
-    document.getElementById("btn-close-comp").addEventListener("click", () => {
-      document.getElementById("screen-compendium").classList.add("hidden");
-      document.getElementById("screen-compendium").classList.remove("flex");
-      if (sim) {
-        document.getElementById("screen-game").classList.remove("hidden");
-        document.getElementById("screen-game").classList.add("flex");
-      } else {
-        document.getElementById("screen-start").classList.remove("hidden");
-      }
-    });
-    document.getElementById("filter-region").addEventListener("change", openCompendium);
-    document.getElementById("filter-status").addEventListener("change", openCompendium);
+
 
     document.getElementById("btn-pause").addEventListener("click", () => {
       if (!sim) return;
@@ -1369,16 +1265,7 @@
       document.getElementById("btn-leave").classList.add("hidden");
     });
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const sel = document.getElementById("filter-region");
-      REGIONS.forEach(r => {
-        const opt = document.createElement("option");
-        opt.value = r.id;
-        opt.textContent = `${r.name} (30 角色)`;
-        sel.appendChild(opt);
-      });
-      updateCompendiumCounter();
-    });
+
   </script>
 </body>
 </html>
